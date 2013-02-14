@@ -17,7 +17,7 @@ Final dates?
 * Demos?
 
 ### Sun afternoon:
-* Julius - How far you can take FPGA dev: OpenCores/OpenRISC
+* Julius - [OpenRISC SoC on FPGA](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-on-FPGA)
 * Jeremy - Brief intro to modelling
 
 ## Software
