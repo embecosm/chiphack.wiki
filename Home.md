@@ -1,12 +1,12 @@
-Welcome to the chiphack wiki!
+Welcome to the Chip Hack wiki!
 
 ## Schedule
 
-Final dates?
+Saturday 20th and Sunday 21st April 2013
 
 ### Saturday morning:
-* 9:00 -- 10:30: Omer - FPGA concepts and workflow intro
-* 10:30 -- 12:00: Saar - [Introduction to Verilog](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog)
+* 09:30 -- 10:00: Omer - FPGA concepts and workflow intro
+* 10:00 -- 10:30: Saar - [Introduction to Verilog](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog)
 
 ### Saturday afternoon
 * Workshop?
@@ -20,6 +20,18 @@ Final dates?
 * Julius - [OpenRISC SoC on FPGA](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-on-FPGA)
 * Jeremy - Brief intro to modelling
 
+## Hardware
+
+Embecosm will supply 10x DEO Nano and it is suggested that people work in groups of 3-4, unless they bring their own hardware along and prefer to work alone.
+
 ## Software
+
+Quartus II Web Edition? Anything else?
+
+## Projects
+
+* edge detect circuit
+* pushbutton debouncer (Saar)
+* LFSR design
 
 [Organisation](https://github.com/embecosm/chiphack/wiki/Organisation)
