@@ -33,5 +33,6 @@ Quartus II Web Edition? Anything else?
 * edge detect circuit
 * pushbutton debouncer (Saar)
 * LFSR design
+* OpenRISC CPU and SoC running software
 
 [Organisation](https://github.com/embecosm/chiphack/wiki/Organisation)
