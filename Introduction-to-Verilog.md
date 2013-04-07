@@ -1,5 +1,8 @@
 # Introduction to Verilog
 
+![flip flop](http://upload.wikimedia.org/wikipedia/commons/c/c6/R-S_mk2.gif)
+<br><sub>[source: http://en.wikipedia.org/wiki/File:R-S_mk2.gif]</sub>
+
 ## Verilog is an **HDL**
 
 **H**ardware
@@ -14,6 +17,7 @@ We use Verilog to _describe_ hardware
 ## What if I told you...
 
 ![What if I told you... that there is no main()](http://generatormeme.com/media/created/atdmab.jpg)
+<br><sub>[source: http://generatormeme.com/meme/atdmab#.UWHJ1cqbXAU]</sub>
 
 That there is no main()?!
 
