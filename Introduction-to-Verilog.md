@@ -1,15 +1,52 @@
 # Introduction to Verilog
 
-In no particular order:
-* choice of languages (VHDL vs Verilog)
-* difference between HDL and sequential code
-* no 'main'; everything is running at the same time
-* basic concepts: ports, instantiation, blocking/non-blocking
-* synchronous vs asynchronous design
-* simulation, synthesis, place-and-route
-* clocking
-* architecture-specific vs generic code
-* optimisation (just mention)
-* coding style, and translation into actual resources
+## Verilog is an **HDL**
 
+**H**ardware
+
+**D**escription
+
+**L**anguage
+
+We use Verilog to _describe_ hardware 
+
+
+## What if I told you...
+
+![What if I told you... that there is no main()](http://generatormeme.com/media/created/atdmab.jpg)
+
+That there is no main()?!
+
+_Everything_ runs concurrently
+
+Think _left to right_, not top to bottom
+
+## To block or not to block?
+
+Blocking assignment:
+```
+b = a;
+c = b;
+```
+
+Non-blocking assignment:
+```
+b <= a;
+c <= b;
+```
+
+_Always use non-blocking assignments!_
+(unless it's in a testbench)
+
+## Be sync'd
+
+FPGA code is almost always synchronous, which means that events only happen on clock edges.
+
+_Always think about the clock_; nothing happens without it
+
+## The flow
+
+![Development flow](http://dangerousprototypes.com/wp-content/media/2011/07/fpgaproj-flow_-W4901.jpg)
+
+## By example
 
