@@ -5,8 +5,8 @@ Welcome to the Chip Hack wiki!
 Saturday 20th and Sunday 21st April 2013
 
 ### Saturday morning:
-* 09:30 -- 10:00: Omer - FPGA concepts and workflow intro
-* 10:00 -- 10:30: Saar - [Introduction to Verilog](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog)
+* 10:00 -- 10:30: Omer - FPGA concepts and workflow intro
+* 10:30 -- 11:00: Saar - [Introduction to Verilog](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog)
 
 ### Saturday afternoon
 * Workshop?
