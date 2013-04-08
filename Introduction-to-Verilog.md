@@ -52,5 +52,15 @@ _Always think about the clock_; nothing happens without it
 
 ![Development flow](http://dangerousprototypes.com/wp-content/media/2011/07/fpgaproj-flow_-W4901.jpg)
 
+## When things don't work
+
+Ask yourself
+* Is it working in simulation?
+* Is the clock working and reaching the logic?
+* Is my logic still there?
+
+_Don't freak out if you get a gazillion warnings; it's perfectly normal in this world of FPGA tools!_
+
 ## By example
 
+-- describe first example
