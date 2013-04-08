@@ -17,6 +17,8 @@ We use Verilog to _describe_ hardware
 
 ### Edge triggered flip-flop / register
 
+![flip flop](http://upload.wikimedia.org/wikipedia/commons/5/52/D-Type_Flip-flop_with_CE.svg)
+
 Elementary single bit memory unit
 
 (Latches are considered harmful)
