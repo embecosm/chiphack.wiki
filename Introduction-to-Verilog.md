@@ -13,6 +13,21 @@
 
 We use Verilog to _describe_ hardware 
 
+## Building blocks
+
+### Edge triggered flip-flop / register
+
+Elementary single bit memory unit
+
+(Latches are considered harmful)
+
+### Lookup table (LUT)
+
+Elementary logic unit
+
+### RAM/ROM
+
+"Large" memory blocks
 
 ## What if I told you...
 
