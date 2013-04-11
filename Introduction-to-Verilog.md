@@ -86,6 +86,34 @@ _Don't freak out if you get a gazillion warnings; it's perfectly normal in this 
 
 Other than searching for the error message, http://electronics.stackexchange.com or http://stackoverflow.com are good places to find and ask questions.
 
-## By example
+## Excercises 
 
--- describe first example
+### Fully hand-held examples
+
+#### Example 1 -- hello world!
+
+Create a lower frequency clock from the main 50 MHz clock and output a pattern on the LEDs
+
+#### Example 2 -- interactive
+
+Create a single pulse of a particular clock period from an incoming pushbutton signal
+
+### Semi hand-held example -- logic 
+
+Do one or both of the following
+
+#### Example 3 -- Fibonacci
+
+Output a [http://en.wikipedia.org/wiki/Fibonacci_number](Fibonacci) number update on the LEDs (in binary) whenever ```KEY1``` is pressed. Reset the pattern when ```KEY0``` is pressed. When the Fibonacci number exceeds what can be displayed on the LEDs, display a unique pattern (such as blinking all LEDs multiple times) on the LEDs, then reset.
+
+#### Example 4 -- padlock
+
+Using the switches, LEDs and pushbuttons, implement a 4-bit 4-gidit lock. Each combination digit is entered using the switches and a press of ```KEY1```. A pattern should let the user know whether the combination succeeded or failed. (Watch out for insecure implementations!) Extra credit for allowing the user to re-set the initial combination after a successful entry.
+
+### On your own!
+
+Create a 4-bit simple [http://en.wikipedia.org/wiki/Arithmetic_logic_unit](ALU) (ALU) using the LEDs, pushbutton and switches. The ALU should support addition, subtraction, multiplication, and division of 4-bit numbers.
+
+### Advanced
+
+Choose a DE0-nano peripheral of your choice and write a driver for it. UART may be simplest, but implementing basic I2C and SPI functionality is also doable.   
