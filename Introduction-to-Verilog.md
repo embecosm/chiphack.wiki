@@ -116,4 +116,4 @@ Create a 4-bit [arithmetic logic unit](http://en.wikipedia.org/wiki/Arithmetic_l
 
 ### Advanced
 
-Choose a DE0-nano peripheral of your choice and write a driver for it. UART may be simplest, but implementing basic I2C and SPI functionality is also doable.   
+Choose a DE0-nano peripheral of your choice and write a driver for it. UART may be simplest (implement transmit first), though implementing basic I2C and SPI functionality is also doable. Be creative!
