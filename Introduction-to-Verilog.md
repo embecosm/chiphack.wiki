@@ -104,7 +104,7 @@ Do one or both of the following
 
 #### Example 3 -- Fibonacci
 
-Output a [http://en.wikipedia.org/wiki/Fibonacci_number](Fibonacci) number update on the LEDs (in binary) whenever ```KEY1``` is pressed. Reset the pattern when ```KEY0``` is pressed. When the Fibonacci number exceeds what can be displayed on the LEDs, display a unique pattern (such as blinking all LEDs multiple times) on the LEDs, then reset.
+Output a [Fibonacci](http://en.wikipedia.org/wiki/Fibonacci_number) number update on the LEDs (in binary) whenever ```KEY1``` is pressed. Reset the pattern when ```KEY0``` is pressed. When the Fibonacci number exceeds what can be displayed on the LEDs, display a unique pattern (such as blinking all LEDs multiple times) on the LEDs, then reset.
 
 #### Example 4 -- padlock
 
@@ -112,7 +112,7 @@ Using the switches, LEDs and pushbuttons, implement a 4-bit 4-gidit lock. Each c
 
 ### On your own!
 
-Create a 4-bit simple [http://en.wikipedia.org/wiki/Arithmetic_logic_unit](ALU) (ALU) using the LEDs, pushbutton and switches. The ALU should support addition, subtraction, multiplication, and division of 4-bit numbers.
+Create a 4-bit [arithmetic logic unit](http://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) using the LEDs, pushbutton and switches. The ALU should support addition, subtraction, multiplication, and division of 4-bit numbers.
 
 ### Advanced
 
