@@ -13,7 +13,13 @@
 
 We use Verilog to _describe_ hardware 
 
+(Other languages exist, like VHDL; no serious designer uses schematic entry)
+
 ## Building blocks
+
+### Wires
+
+Wires connect logic elements, and have no memory
 
 ### Edge triggered flip-flop / register
 
@@ -77,6 +83,8 @@ Ask yourself
 * Is my logic still there?
 
 _Don't freak out if you get a gazillion warnings; it's perfectly normal in this world of FPGA tools!_
+
+Other than searching for the error message, http://electronics.stackexchange.com or http://stackoverflow.com are good places to find and ask questions.
 
 ## By example
 
