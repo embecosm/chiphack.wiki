@@ -71,6 +71,33 @@ FPGA code is almost always synchronous, which means that events only happen on c
 
 _Always think about the clock_; nothing happens without it
 
+Since everything runs all the time, we use 'states' to determine when to evaluate an input signal and when to change an output. All but the very basic HDL code has '[finite state machines](http://en.wikipedia.org/wiki/Finite-state_machine)' that control the behaviour of the design.
+
+![state machine](http://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Turnstile_state_machine_colored.svg/500px-Turnstile_state_machine_colored.svg.png)
+<br><sub>[source: http://en.wikipedia.org/wiki/File:Turnstile_state_machine_colored.svg]</sub>
+
+```
+reg state
+
+parameter LOCKED=1'b0, UNLOCKED = 1'b1;
+
+always @(posedge CLOCK) begin
+  case (state)
+    LOCKED:   begin 
+                if (coin == 1'b1)
+                  state <= UNLOCKED
+              end
+    UNLOCKED: begin
+                if (push == 1'b1)
+                  state <= LOCKED
+              end
+  endcase
+end
+```
+<sub>* this snippet is a good start, but more is needed for a robust design
+
+Finite state machines can have many, quite complicated, states, so it's good practice to _draw a state diagram on paper_ before starting to code! A concise intro to FSMs in Verilog is [here](http://www.asic-world.com/tidbits/verilog_fsm.html).
+
 ## The flow
 
 ![Development flow](http://dangerousprototypes.com/wp-content/media/2011/07/fpgaproj-flow_-W4901.jpg)
@@ -106,9 +133,16 @@ Do one or both of the following
 
 Output a [Fibonacci](http://en.wikipedia.org/wiki/Fibonacci_number) number update on the LEDs (in binary) whenever ```KEY1``` is pressed. Reset the pattern when ```KEY0``` is pressed. When the Fibonacci number exceeds what can be displayed on the LEDs, display a unique pattern (such as blinking all LEDs multiple times) on the LEDs, then reset.
 
+Hints:
+* Create a state diagram on paper before coding
+
 #### Example 4 -- padlock
 
 Using the switches, LEDs and pushbuttons, implement a 4-bit 4-gidit lock. Each combination digit is entered using the switches and a press of ```KEY1```. A pattern should let the user know whether the combination succeeded or failed. (Watch out for insecure implementations!) Extra credit for allowing the user to re-set the initial combination after a successful entry.
+
+Hints:
+* Start by connecting the each switch to an LED and see if it turns on/off when the switch is moved positions
+* Create a state diagram on paper before coding
 
 ### On your own!
 
