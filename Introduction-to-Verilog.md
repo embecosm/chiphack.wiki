@@ -138,7 +138,7 @@ Hints:
 
 #### Example 4 -- padlock
 
-Using the switches, LEDs and pushbuttons, implement a 4-bit 4-gidit lock. Each combination digit is entered using the switches and a press of ```KEY1```. A pattern should let the user know whether the combination succeeded or failed. (Watch out for insecure implementations!) Extra credit for allowing the user to re-set the initial combination after a successful entry.
+Using the switches, LEDs and pushbuttons, implement a 4-bit 4-gidit lock. Each combination digit is entered using the switches and a press of ```KEY1```. A pattern should let the user know whether the combination succeeded or failed. (Watch out for insecure implementations!) Extra credit for locking the interface after three wrong attempts. Super extra credit for allowing the user to re-set the initial combination after a successful entry.
 
 Hints:
 * Start by connecting the each switch to an LED and see if it turns on/off when the switch is moved positions
