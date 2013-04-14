@@ -94,7 +94,7 @@ always @(posedge CLOCK) begin
   endcase
 end
 ```
-<sub>* this snippet is a good start, but more is needed for a robust design
+<sub>* this snippet is a good start, but more is needed for a robust design</sub>
 
 Finite state machines can have many, quite complicated, states, so it's good practice to _draw a state diagram on paper_ before starting to code! A concise intro to FSMs in Verilog is [here](http://www.asic-world.com/tidbits/verilog_fsm.html).
 
