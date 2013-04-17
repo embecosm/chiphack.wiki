@@ -36,6 +36,12 @@ The OpenRISC project is lucky enough to have a good quality GNU tool chain port,
 
 This session will demonstrate how to get an OpenRISC system up and running, using the latest CPU implementation the _**mor1kx**_. We will compile the CPU's development SoC for the Altera DE0 Nano FPGA board, program the board, and connect to the design with a debugger to download a program before running it.
 
+## _mor1kx_ core
+
+This core is a relatively new OR1K processor implementation, started from scratch less than 2 years ago. It has a choice of 3 major variants, based on the pipeline architecture. They are the 3-stage pipeline _espresso_ core, the 3-stage delay-slot-free _pronto espresso_ core, and the 5-stage _cappuccino_ core which can optionally have MMUs and caches, making it capable and powerful enough to run Linux.
+
+It's development environment, the _mor1kx-dev-env_ is a fork of the main OpenRISC SoC project, _ORPSoC_. This environment contains the test beds for the various mor1kx processor variants, and also build systems allowing us to synthesise the core for a variety of different FPGA boards.
+
 # Set up
 
 There are several components which must be available for us to do this.
@@ -250,3 +256,52 @@ Once it's cloned, go into the `mor1kx-dev-env` directory and run a set script wh
 
 > ./scripts/bash/setup.sh
 
+# SoC simulation
+
+We can simulate the RTL of the SoC with Icarus and view its internals.
+
+We will run a technology-generic SoC build of the _espresso_ mor1kx core.
+
+> cd boards/generic/mor1kx-espresso/sim/run
+
+> make rtl-test VCD=1
+
+This will run a simulation, and the `VCD=1` option will create a file known as a _value change dump_ which records the status of every signal in the design for viewing afterwards.
+
+If everything went OK you should see:
+
+> * Starting simulation of ORPSoC RTL.
+
+> * Test: or1k-basic
+
+> * VCD in ../out/or1k-basic.vcd
+
+> VCD info: dumpfile ../out/or1k-basic.vcd opened for output.
+
+> report(0x8000000d);
+
+> exit(0x00000000);
+
+The `report()` functions lines are software indicating status. In this case it has sent the value `0x8000000d`, or a hexadecimal pseudo-representation of _GOOD_. The exit code is 1.
+
+The results of the test are in the directory called `out/` parallel to the `run/` directory.
+
+A trace of the processor's execution is created for each test, too. Inspect it with the following command
+
+> less ../out/or1k-basic-trace.log
+
+The line has the format of an 'S' or 'U' to indicate whether the processor is in supervisor or user mode, the program counter (32-bits), the instruction for that PC (32-bits) the disassembly of the instruction, the result if any, and the status of the flag bit.
+
+This pipeline has a _delay slot_ which means that each jump or branch instruction will have its following instruction also executed before the branch is taken. The mor1kx's _pronto espresso_ core does not use this delay slot behaviour.
+
+We can load the VCD of the run with the following:
+
+> gtkwave ../out/or1k-basic.vcd
+
+Once it has loaded we can navigate the hierarchy of the design. Expand the `orpsoc_testbench` and select the `dut` or _design under test_.
+
+![GTKWave showing SoC VCD](http://juliusbaxter.net/images/gtkwave-1.png)
+
+Here we can see the system being taken out of reset (`wb_rst` going from 1 to 0) and the processor starting to fetch from its reset address `0x100`.
+
+The bus interface (Wishbone bus protocol) is bursting in instructions from the memory, and we can see the first instruction request being acknowledged, or _acked_, by the bus slave and the address begins to change for the next instruction.
