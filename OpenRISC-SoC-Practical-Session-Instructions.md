@@ -258,6 +258,8 @@ Once it's cloned, go into the `mor1kx-dev-env` directory and run a set script wh
 
 # SoC simulation
 
+## or1k-basic on espresso core
+
 We can simulate the RTL of the SoC with Icarus and view its internals.
 
 We will run a technology-generic SoC build of the _espresso_ mor1kx core.
@@ -282,7 +284,9 @@ If everything went OK you should see:
 
 > exit(0x00000000);
 
-The `report()` functions lines are software indicating status. In this case it has sent the value `0x8000000d`, or a hexadecimal pseudo-representation of _GOOD_. The exit code is 1.
+The `report()` functions lines are software indicating status. In this case it has sent the value `0x8000000d`, or a hexadecimal pseudo-representation of _GOOD_. The exit code is 0 meaning no errors.
+
+The software run by the processor in this test is in `mor1kx-dev-env/sw/tests/or1k/sim/or1k-basic.S`. It a test of a lot of basic instructions such as flag setting, jumping and arithmetic.
 
 The results of the test are in the directory called `out/` parallel to the `run/` directory.
 
@@ -298,10 +302,57 @@ We can load the VCD of the run with the following:
 
 > gtkwave ../out/or1k-basic.vcd
 
-Once it has loaded we can navigate the hierarchy of the design. Expand the `orpsoc_testbench` and select the `dut` or _design under test_.
+Once it has loaded we can navigate the hierarchy of the design. Expand the `orpsoc_testbench` and select the `dut` or _design under test_. Type in `i_or12` to the _Filter_ box and select those that come up and click _Insert_ to add them to the waveform.
+
+Use the plus and minus buttons to zoom in and out - at the beginning of a simulation signals are usually `X` which means undefined. They will not take a value until their reset condition has been met (an edge of the reset signal).
 
 ![GTKWave showing SoC VCD](http://juliusbaxter.net/images/gtkwave-1.png)
 
 Here we can see the system being taken out of reset (`wb_rst` going from 1 to 0) and the processor starting to fetch from its reset address `0x100`.
 
 The bus interface (Wishbone bus protocol) is bursting in instructions from the memory, and we can see the first instruction request being acknowledged, or _acked_, by the bus slave and the address begins to change for the next instruction.
+
+Zooming out further shows the behaviour of the bus over a greater a mount of time, indicating just how much is going on in a simple test.
+
+## or1k-simple on espresso core
+
+We can run arbitrary tests by specifying `TEST=<testname>` at runtime. For example, we can run the simplest test, `or1k-simple` like so:
+
+> make rtl-test TEST=or1k-simple VCD=1
+
+The software run by the processor in this test is in `mor1kx-dev-env/sw/tests/or1k/sim/or1k-basic.S`. It is just a C main() function. The C-runtime setup code is in `mor1kx-dev-env/sw/drivers/mor1kx/crt0.S`, an OR1K assembly file.
+
+We can modify this file to printf something to the screen during simulation.
+
+Open up the `mor1kx-dev-env/sw/tests/or1k/sim/or1k-basic.S` file and add the following:
+
+* `\#include "printf.h"`
+* In the main loop do:
+ * printf("Hello World from the OpenRISC!\n");
+
+The code should look something like this:
+
+> \#include "cpu-utils.h"
+
+> \#include "printf.h"
+
+> int main()
+
+> {
+
+>   printf("Hello World from the OpenRISC!\n");
+
+>   report(0x8000000d);
+
+>   return 0;
+
+> }
+
+
+Now re-run the test with:
+
+> make rtl-test TEST=or1k-simple
+
+And we will see the hello world!
+
+**Note**: The mechanism to get the characters to the console is not a simulated UART in this case, rather a method of signalling the characters to print to the simulator and the testbench code then simply prints the character using the Verilog `$print()` function.
