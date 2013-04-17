@@ -3,6 +3,10 @@
 ![flip flop](http://upload.wikimedia.org/wikipedia/commons/c/c6/R-S_mk2.gif)
 <br><sub>[source: http://en.wikipedia.org/wiki/File:R-S_mk2.gif]</sub>
 
+## The flow
+
+![Development flow](http://dangerousprototypes.com/wp-content/media/2011/07/fpgaproj-flow_-W4901.jpg)
+
 ## Verilog is an **HDL**
 
 **H**ardware
@@ -19,7 +23,7 @@ We use Verilog to _describe_ hardware
 
 ### Wires
 
-Wires connect logic elements, and have no memory
+Wires connect logic elements, have no memory, and their value is determined by what's driving them.
 
 ### Edge triggered flip-flop / register
 
@@ -48,15 +52,61 @@ _Everything_ runs concurrently
 
 Think _left to right_, not top to bottom
 
-## To block or not to block?
+## The very basics
 
-Blocking assignment:
+#### Declarations
+
+```
+`define ROUNDS 4 // global constants
+parameter param1=<value>; // local parameters 
+reg  [nn:mm] foo, bar;
+wire [nn:mm] oof, rab;
+```
+
+#### Modules
+
+Creating a module:
+
+```
+module <module_name> (
+  input  [nn:mm] <port_name_1>,
+  output [nn,mm] <port_name_2>
+  ...
+);
+
+  ...
+
+endmodule
+```
+
+or
+
+```
+module (<port_name_1>, <port_name_2> ...);
+
+  input  [nn:mm] <port_name_1>;
+  output [nn,mm] <port_name_2>;
+
+  ...
+
+endmodule
+```
+
+#### Instantiating modules
+
+```
+<module_name> <unique_instance_name> (.<port_name_1>(<wire_name_1>),
+                                      .<port_name_2>(<wire_name_2>)); 
+```
+
+#### Blocking assignment:
 ```
 b = a;
 c = b;
+r = `ROUNDS;
 ```
 
-Non-blocking assignment:
+#### Non-blocking assignment:
 ```
 b <= a;
 c <= b;
@@ -64,6 +114,27 @@ c <= b;
 
 _Always use non-blocking assignments!_
 (unless it's in a testbench)
+
+#### Values
+
+Think in bits!
+
+In an FPGA every memory bit is either at a state of ```0``` or ```1```
+
+Values can be expressed in several ways:
+
+```
+a = 10;
+b = 4'b1010;
+c = 4'd10;
+d = 4'hA;
+e = {2'b10, 2'b10};
+f = {1'b1, 1'b0, 1'b1, 1'b0};
+```
+
+all represent the same _bit sequence_.
+
+In simulation you'll get a value of ```X``` ('undetermined') if no initial value has been set. Again, in the FPGA it will be either a ```0``` or ```1```.
 
 ## Be sync'd
 
@@ -85,11 +156,16 @@ always @(posedge CLOCK) begin
   case (state)
     LOCKED:   begin 
                 if (coin == 1'b1)
-                  state <= UNLOCKED
+                  state <= UNLOCKED;
               end
     UNLOCKED: begin
                 if (push == 1'b1)
-                  state <= LOCKED
+                  state <= LOCKED;
+              end
+    default:  begin
+                // ALWAYS have a default for a case
+                // statement!
+                state <= LOCKED;
               end
   endcase
 end
@@ -97,10 +173,6 @@ end
 <sub>* this snippet is a good start, but more is needed for a robust design</sub>
 
 Finite state machines can have many, quite complicated, states, so it's good practice to _draw a state diagram on paper_ before starting to code! A concise intro to FSMs in Verilog is [here](http://www.asic-world.com/tidbits/verilog_fsm.html).
-
-## The flow
-
-![Development flow](http://dangerousprototypes.com/wp-content/media/2011/07/fpgaproj-flow_-W4901.jpg)
 
 ## When things don't work
 
@@ -113,7 +185,7 @@ _Don't freak out if you get a gazillion warnings; it's perfectly normal in this 
 
 Other than searching for the error message, http://electronics.stackexchange.com or http://stackoverflow.com are good places to find and ask questions.
 
-## Excercises 
+## Exercises 
 
 ### Fully hand-held examples
 
