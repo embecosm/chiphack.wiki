@@ -50,6 +50,7 @@ The following are the required components:
 * The **_mor1kx_** RTL, and the **_mor1kx-dev-env_** SoC development environment
 * Icarus Verilog and GTKWave
 * The Altera Quartus tools (for synthesis, board programming)
+* OpenOCD debug proxy
 
 ## Installing the required components
 
@@ -57,7 +58,19 @@ It is recommended this process is performed completed before attempting any part
 
 For these examples, we will use the directory `$HOME/or1k`
 
-### OpenRISC GNU tool chain
+### OpenRISC GNU tool chain precompiled for 32-bit Linux
+
+[or1k-elf- toolchain built in April 2013 from github sources (150MB)] (https://www.dropbox.com/s/hm3xl2ex9sn55jr/or1k-toolchain.tar.bz2)
+
+Extract this under `/opt` to create the directory `or1k-toolchain`.
+
+Then run the following to add the executables to your $PATH:
+
+> echo "\# OpenRISC tool chain path" >> ~/.bashrc
+
+> echo "export PATH=\$PATH:/opt/or1k-toolchain/bin" >> ~/.bashrc
+
+### OpenRISC GNU tool chain from  source
 
 These instructions are as per the [project's GNU tool chain page ](http://opencores.org/or1k/OpenRISC_GNU_tool_chain#Newlib_toolchain_.28or1k-elf.29) on [OpenCores] (http://opencores.org/or1k).
 
@@ -71,6 +84,8 @@ Download zip files (save into `$HOME/or1k`):
 
 [or1k-gcc](https://github.com/openrisc/or1k-gcc/archive/or1k.zip)
 
+... and unzip into the `$HOME/or1k` directory, making 2 directories `or1k-src/` and `or1k-gcc/`
+
 **_or_**
 
 git clone:
@@ -81,3 +96,64 @@ git clone:
 
 > git clone git://github.com/openrisc/or1k-gcc.git
 
+
+Once the source trees are in place, we will build.
+
+We will install the tool chain into `$HOME/or1k/toolchain`.
+
+The following should do that for us (starting in the `$HOME/or1k` directory):
+
+> \# Build the first set of tools, binutils etc.
+
+> \# NOTE: on 32-bit machines --disable-werror is needed due to an enum acting as bit mask is considered signed
+
+> mkdir bld-or1k-src bld-or1k-gcc
+
+> cd bld-or1k-src
+> ../or1k-src/configure --target=or1k-elf --prefix=$HOME/or1k/toolchain --enable-shared 
+> --disable-itcl --disable-tk --disable-tcl --disable-winsup --disable-libgui --disable-rda 
+> --disable-sid --disable-sim --disable-gdb --with-sysroot --disable-newlib --disable-libgloss
+
+> make
+
+> make install
+
+> \# Build gcc
+
+> cd ../bld-or1k-gcc
+> ../or1k-gcc/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-languages=c 
+> --disable-shared --disable-libssp
+
+> make
+
+> make install
+
+> \# build newlib and gdb (without or1ksim in this case)
+
+> cd ../bld-or1k-src
+
+> ../or1k-src/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-shared --disable-itcl 
+> --disable-tk --disable-tcl --disable-winsup --disable-libgui --disable-rda --disable-sid 
+> --enable-sim --disable-or1ksim 
+> --enable-gdb  --with-sysroot --enable-newlib --enable-libgloss
+
+> make
+
+> make install
+
+> \# build gcc again, this time with newlib
+
+> cd ../bld-or1k-gcc
+
+> ../or1k-gcc/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-languages=c,c++ --disable-shared \
+> --disable-libssp --with-newlib
+
+> make
+
+> make install
+
+Finally, we will want to run the following to put this path in our `.bashrc` file:
+
+> echo "\# OpenRISC tool chain path" >> ~/.bashrc
+
+> echo "export PATH=\$PATH:\$HOME/or1k/toolchain/bin" >> ~/.bashrc
