@@ -35,3 +35,49 @@ The OpenRISC project is lucky enough to have a good quality GNU tool chain port,
 # Practical Overview
 
 This session will demonstrate how to get an OpenRISC system up and running, using the latest CPU implementation the _**mor1kx**_. We will compile the CPU's development SoC for the Altera DE0 Nano FPGA board, program the board, and connect to the design with a debugger to download a program before running it.
+
+# Set up
+
+There are several components which must be available for us to do this.
+
+First of all, you must be on a Linux machine. I am using a relatively recent edition of Ubuntu, so all of the example commands will be specific to that. It is assumed you are relatively proficient at using the shell.
+
+## Required components
+
+The following are the required components:
+
+* The OpenRISC GNU tool chain (bare-metal, newlib-based, `or1k-elf-`)
+* The **_mor1kx_** RTL, and the **_mor1kx-dev-env_** SoC development environment
+* Icarus Verilog and GTKWave
+* The Altera Quartus tools (for synthesis, board programming)
+
+## Installing the required components
+
+It is recommended this process is performed completed before attempting any part of the process, as, for instance, the SoC development environment depends on all tools being available.
+
+For these examples, we will use the directory `$HOME/or1k`
+
+### OpenRISC GNU tool chain
+
+These instructions are as per the [project's GNU tool chain page ](http://opencores.org/or1k/OpenRISC_GNU_tool_chain#Newlib_toolchain_.28or1k-elf.29) on [OpenCores] (http://opencores.org/or1k).
+
+What is required first is a copy of the tool chain source. There are two repositories - one for GCC (called `or1k-gcc`) and one for the rest of the GNU tools and libraries (binutils, GDB, newlib, called `or1k-src`). We must get the entirety of both.
+
+You will need to download the repositories as a zip file OR use git.
+
+Download zip files (save into `$HOME/or1k`):
+
+[or1k-src](https://github.com/openrisc/or1k-src/archive/or1k.zip)
+
+[or1k-gcc](https://github.com/openrisc/or1k-gcc/archive/or1k.zip)
+
+**_or_**
+
+git clone:
+
+> mkdir $HOME/or1k && cd $HOME/or1k
+
+> git clone git://github.com/openrisc/or1k-src.git
+
+> git clone git://github.com/openrisc/or1k-gcc.git
+
