@@ -58,6 +58,14 @@ It is recommended this process is performed completed before attempting any part
 
 For these examples, we will use the directory `$HOME/or1k`
 
+### General system tools
+
+It is recommended the following development tools and libraries are installed. They will be necessary for various parts of the flow.
+
+Under Ubuntu, apt-get the following:
+
+> sudo apt-get -y install build-essential make gcc g++ flex bison patch texinfo libncurses5-dev libmpfr-dev libgmp3-dev libmpc-dev libzip-dev python-dev libexpat1-dev libftdi-dev libtool autoconf
+
 ### OpenRISC GNU tool chain precompiled for 32-bit Linux
 
 [or1k-elf- toolchain built in April 2013 from github sources (150MB)] (https://www.dropbox.com/s/hm3xl2ex9sn55jr/or1k-toolchain.tar.bz2)
@@ -86,7 +94,13 @@ Download zip files (save into `$HOME/or1k`):
 
 [or1k-gcc](https://github.com/openrisc/or1k-gcc/archive/or1k.zip)
 
-... and unzip into the `$HOME/or1k` directory, making 2 directories `or1k-src/` and `or1k-gcc/`
+... and unzip into the `$HOME/or1k` directory, making 2 directories `or1k-src-or1k/` and `or1k-gcc-or1k/`
+
+Rename those directories to be without the trailing `-or1k` so
+
+> mv or1k-src-or1k or1k-src
+
+> mv or1k-gcc-or1k or1k-gcc
 
 **_or_**
 
@@ -101,9 +115,13 @@ git clone:
 
 Once the source trees are in place, we will build.
 
-We will install the tool chain into `$HOME/or1k/toolchain`.
+We will install the tool chain into `/opt/or1k-toolchain`. Make sure that directory is writeable eg.:
 
-The following should do that for us (starting in the `$HOME/or1k` directory):
+> sudo mkdir /opt/or1k-toolchain
+
+> sudo chown $USER /opt/or1k-toolchain
+
+The following commands will build the tool chain (starting in the `$HOME/or1k` directory):
 
 > \# Build the first set of tools, binutils etc.
 
@@ -112,9 +130,9 @@ The following should do that for us (starting in the `$HOME/or1k` directory):
 > mkdir bld-or1k-src bld-or1k-gcc
 
 > cd bld-or1k-src
-> ../or1k-src/configure --target=or1k-elf --prefix=$HOME/or1k/toolchain --enable-shared 
+> ../or1k-src/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-shared 
 > --disable-itcl --disable-tk --disable-tcl --disable-winsup --disable-libgui --disable-rda 
-> --disable-sid --disable-sim --disable-gdb --with-sysroot --disable-newlib --disable-libgloss
+> --disable-sid --disable-sim --disable-gdb --with-sysroot --disable-newlib --disable-libgloss --disable-werror
 
 > make
 
@@ -158,7 +176,7 @@ Finally, we will want to run the following to put this path in our `.bashrc` fil
 
 > echo "\# OpenRISC tool chain path" >> ~/.bashrc
 
-> echo "export PATH=\$PATH:\$HOME/or1k/toolchain/bin" >> ~/.bashrc
+> echo "export PATH=\$PATH:/opt/or1k-toolchain/bin" >> ~/.bashrc
 
 
 ### Altera Quartus tools
@@ -191,3 +209,46 @@ When it's done, use the following to export the Altera tools to your $PATH:
 > echo "export ALTERA_PATH=/opt/altera/12.1sp1" >> ~/.bashrc
 
 > echo "export PATH=\$PATH:\$ALTERA_PATH/quartus/bin" >> ~/.bashrc
+
+### Icarus Verilog and GTKWave
+
+These are both open source projects, and should be installable via any modern Linux distributions package management system. Under Ubuntu it's as easy as
+
+> sudo apt-get install iverilog gtkwave
+
+Otherwise see [this guide](http://iverilog.wikia.com/wiki/Installation_Guide) on installing Icarus Verilog.
+
+Or see [GTKWave's homepage](http://gtkwave.sourceforge.net/) to get source for it.
+
+### OpenOCD
+
+OpenOCD is the debug proxy we'll use to talk to the board over JTAG.
+
+Download the source to $HOME/or1k with
+
+> git clone https://github.com/openrisc/openOCD.git
+
+Go into the OpenOCD directory and, the very first time, you must bootstrap it:
+
+> ./bootstrap
+
+Once that is finished, configure and compile it:
+
+> ./configure --enable-usb_blaster_libftdi --enable-adv_debug_sys --enable-altera_vjtag --enable-maintainer-mode
+
+> make
+
+You can run `make install` if you like, too.
+
+### mor1k-dev-env and mor1kx
+
+The actual SoC development environment source is next.
+
+Clone this from the github repository into $HOME/or1k
+
+> git clone http://github.com/juliusbaxter/mor1kx-dev-env
+
+Once it's cloned, go into the `mor1kx-dev-env` directory and run a set script which will download the mor1kx core and set up a few other bits and pieces
+
+> ./scripts/bash/setup.sh
+
