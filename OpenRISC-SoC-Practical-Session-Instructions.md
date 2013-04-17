@@ -78,8 +78,6 @@ Then run the following to add the executables to your $PATH:
 
 > echo "export PATH=\$PATH:/opt/or1k-toolchain/bin" >> ~/.bashrc
 
-**_Note: This path differs to the one used below to install the tool chain._**
-
 ### OpenRISC GNU tool chain from  source
 
 These instructions are as per the [project's GNU tool chain page ](http://opencores.org/or1k/OpenRISC_GNU_tool_chain#Newlib_toolchain_.28or1k-elf.29) on [OpenCores] (http://opencores.org/or1k).
