@@ -326,7 +326,7 @@ We can modify this file to printf something to the screen during simulation.
 
 Open up the `mor1kx-dev-env/sw/tests/or1k/sim/or1k-basic.S` file and add the following:
 
-* `\#include "printf.h"`
+* `#include "printf.h"`
 * In the main loop do:
  * printf("Hello World from the OpenRISC!\n");
 
@@ -356,3 +356,64 @@ Now re-run the test with:
 And we will see the hello world!
 
 **Note**: The mechanism to get the characters to the console is not a simulated UART in this case, rather a method of signalling the characters to print to the simulator and the testbench code then simply prints the character using the Verilog `$print()` function.
+
+## UART Hello Word
+
+We can now simulate a hello world over the UART. Add the following to `or1k-simple.c`:
+
+* `#include "uart.h"` and `include "board.h"` before the printf include
+* call `uart_init(0);` as the first thing in `main()`
+
+eg.:
+
+> \#include "cpu-utils.h"
+
+> \#include "board.h"
+
+> \#include "uart.h"
+
+> \#include "printf.h"
+
+> int main()
+
+> {
+
+>   uart_init(0);
+
+>   printf("Hello World from the OpenRISC via UART!\n");
+
+>   report(0x8000000d);
+
+>   return 0;
+
+> }
+
+Run the test again:
+
+> make rtl-test TEST=or1k-simple
+
+It will take a lot longer, as it's simulating the UART transmitting at 115200 baud.
+
+Running and generating the VCD:
+
+> make rtl-test TEST=or1k-simple VCD=1
+
+We can then look at the UART lines, and the processor's data accesses to the UART core over the bus. **This may take a little while to run on slower PCs**
+
+![GTKWave showing SoC transmitting UART](http://juliusbaxter.net/images/gtkwave-uart1.png)
+
+We can see the UART TX line (`uart0_stx_pad_o`) and the Wishbone interface to the UART peripheral - a lot of accesses are going on as the processor is polling the core to determine when the last byte has been transmitted.
+
+## UART Hello Word with interrupts
+
+We can, instead, run an example of the UART transmitting with interrupts. Run the software which already exists to demonstrate this:
+
+> make rtl-test TEST=uart-txinterrupt VCD=1
+
+Inspecting the VCD we get:
+
+![GTKWave showing SoC transmitting UART using interrupts](http://juliusbaxter.net/images/gtkwave-uart-irq.png)
+
+We can see much less activity on the UART's bus interface (the `ack` signal is no longer thrashing), and the IRQ line is now visible indicating when it finishes each character.
+
+
