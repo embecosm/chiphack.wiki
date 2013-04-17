@@ -70,6 +70,8 @@ Then run the following to add the executables to your $PATH:
 
 > echo "export PATH=\$PATH:/opt/or1k-toolchain/bin" >> ~/.bashrc
 
+**_Note: This path differs to the one used below to install the tool chain._**
+
 ### OpenRISC GNU tool chain from  source
 
 These instructions are as per the [project's GNU tool chain page ](http://opencores.org/or1k/OpenRISC_GNU_tool_chain#Newlib_toolchain_.28or1k-elf.29) on [OpenCores] (http://opencores.org/or1k).
@@ -157,3 +159,35 @@ Finally, we will want to run the following to put this path in our `.bashrc` fil
 > echo "\# OpenRISC tool chain path" >> ~/.bashrc
 
 > echo "export PATH=\$PATH:\$HOME/or1k/toolchain/bin" >> ~/.bashrc
+
+
+### Altera Quartus tools
+
+These are simply downloaded and installed, but take a long time!
+
+You will want to download the [Quartus II Web Edition](https://www.altera.com/download/software/quartus-ii-we).
+
+It is recommended using the _download manager_ program as it allows you to select exactly what to install.
+
+The following are example steps to do this:
+
+* Download the [Quartus web installer](http://download.altera.com/akdlm/software/acdsinst/12.1sp1/243/altera_installer/altera_installer.external.sh)
+ *  If that link doesn't work, go to the [Quartus software download page](https://www.altera.com/download/software/quartus-ii-we)
+ * Click on `Download Linux Version`
+ * Avoid registering to download on the next page by selecting the _Get One-Time Access_ radio button and entering spurious details then clicking the _Get One-Time Access_ button below those boxes.
+* Run the web installer, eg 
+ * `chmod +x ~/Downloads/altera_installer.external.sh`
+ * `~/Downloads/altera_installer.external.sh`
+* Click through and select to _Download Installation Files from the Internet_
+* Choose a destination directory of wherever you like, however this guide will assume `/opt/altera/12.1.sp1`
+* In the _Products_ window expand the `Device Families` tree and tick the `Cyclone IV E` box - this is the family present on the DE0 Nano.
+* (Optional) Deselect the  `Modelsim-Altera Starter Edition (Free)` as it's big and we won't be using it.
+* Continue through and have it install.
+
+When it's done, use the following to export the Altera tools to your $PATH:
+
+> echo "\# Altera Quartus tools path" >> ~/.bashrc
+
+> echo "export ALTERA_PATH=/opt/altera/12.1sp1" >> ~/.bashrc
+
+> echo "export PATH=\$PATH:\$ALTERA_PATH/quartus/bin" >> ~/.bashrc
