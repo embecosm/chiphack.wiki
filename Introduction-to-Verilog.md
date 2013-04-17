@@ -148,25 +148,38 @@ Since everything runs all the time, we use 'states' to determine when to evaluat
 <br><sub>[source: http://en.wikipedia.org/wiki/File:Turnstile_state_machine_colored.svg]</sub>
 
 ```
+module turnstile (
+  input CLOCK,
+  input PUSH,
+  input COIN,
+  output UNLOCKED
+);
+
 reg state
 
-parameter LOCKED=1'b0, UNLOCKED = 1'b1;
+assign UNLOCKED = state;
+
+parameter LOCKED_STATE=1'b0, UNLOCKED_STATE = 1'b1;
 
 always @(posedge CLOCK) begin
   case (state)
-    LOCKED:   begin 
-                if (coin == 1'b1)
-                  state <= UNLOCKED;
-              end
-    UNLOCKED: begin
-                if (push == 1'b1)
-                  state <= LOCKED;
-              end
-    default:  begin
-                // ALWAYS have a default for a case
-                // statement!
-                state <= LOCKED;
-              end
+    LOCKED_STATE:
+    begin 
+      if (coin == 1'b1)
+        state <= UNLOCKED;
+    end
+    
+    UNLOCKED_STATE: 
+    begin
+      if (push == 1'b1)
+         state <= LOCKED;
+    end
+
+    default:  
+    begin
+      // ALWAYS have a default for a case statement!
+      state <= LOCKED;
+    end
   endcase
 end
 ```
