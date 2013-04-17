@@ -423,13 +423,13 @@ We can see much less activity on the UART's bus interface (the `ack` signal is n
 
 The next section will focus on building and running the system on the DE0 Nano.
 
-## Synthesis
-
 The DE0 Nano source is under the `mor1kx-dev-env/boards/altera/de0_nano`
+
+## Synthesis
 
 To synthesise the design using the Quartus tools we want to go into `mor1kx-dev-env/boards/altera/de0_nano/syn/quartus/run`
 
-Here we simply run
+Here we simply run:
 
 > make asm
 
@@ -439,13 +439,13 @@ This will generate an `orpsoc.sof` file which cna be programmed onto the board
 
 ## Programming the board
 
-There is also a makefile recipe for this, run
+In the synthesis directory, there is also a makefile recipe for programming the board:
 
 > make pgm
 
 One of several things could go wrong here.
 
-* One is that the JTAG daemon running needs to be killed and the Altera one run instead, to do this run
+* One is that the JTAG daemon running needs to be killed and the Altera one run instead, to do this run:
 
 > killall jtagd
 
