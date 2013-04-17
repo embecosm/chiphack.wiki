@@ -419,3 +419,40 @@ Inspecting the VCD we get:
 We can see much less activity on the UART's bus interface (the `ack` signal is no longer thrashing), and the IRQ line is now visible indicating when it finishes each character.
 
 
+# Building and running on DE0 Nano
+
+The next section will focus on building and running the system on the DE0 Nano.
+
+## Synthesis
+
+The DE0 Nano source is under the `mor1kx-dev-env/boards/altera/de0_nano`
+
+To synthesise the design using the Quartus tools we want to go into `mor1kx-dev-env/boards/altera/de0_nano/syn/quartus/run`
+
+Here we simply run
+
+> make asm
+
+This will work as long as the `$ALTERA_PATH` is configured correctly.
+
+This will generate an `orpsoc.sof` file which cna be programmed onto the board
+
+## Programming the board
+
+There is also a makefile recipe for this, run
+
+> make pgm
+
+One of several things could go wrong here.
+
+* One is that the JTAG daemon running needs to be killed and the Altera one run instead, to do this run
+
+> killall jtagd
+
+> sudo /opt/altera/12.1sp1/quartus/bin/jtagd
+
+* Another problem might be that the OpenOCD debugger is still using the JTAG/USB port - exiting OpenOCD will fix this
+
+* Another could be basic permissions on the USB device, and running `sudo make pgm` may fix things
+
+
