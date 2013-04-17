@@ -410,6 +410,8 @@ We can, instead, run an example of the UART transmitting with interrupts. Run th
 
 > make rtl-test TEST=uart-txinterrupt VCD=1
 
+The software for this test is in `mor1kx-dev-env/sw/tests/uart/sim/uart-txinterrupt.c`.
+
 Inspecting the VCD we get:
 
 ![GTKWave showing SoC transmitting UART using interrupts](http://juliusbaxter.net/images/gtkwave-uart-irq.png)
