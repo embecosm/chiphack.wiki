@@ -251,3 +251,44 @@ Create a 4-bit [arithmetic logic unit](http://en.wikipedia.org/wiki/Arithmetic_l
 ### Advanced
 
 Choose a DE0-nano peripheral of your choice and write a driver for it. UART may be simplest (implement transmit first), though implementing basic I2C and SPI functionality is also doable. Be creative!
+
+### UART Transmit
+
+A UART (Universal Asynchronous Receiver/Transmitter) is a common serial communications interface found in chips. Usually, 2 physical connections are made between the receiver and transmitter, with each wire used for communications in a single direction. It works by both ends operating with a common _rate of transmission_ and using a very basic protocol. At a digital level, it is a relatively simple block to design, and typically most of the design effort is around making it configurable, and interfacing it with the rest of the system.
+
+In this exercise we will design the fundamentals of a UART transmit (TX) block and make it transmit some characters to a listening PC.
+
+#### UART Protocol Introduction
+
+UART communication is typically byte based and uses a very simple protocol on a single wire. Each byte is sent individually serially, beginning with a _start_ bit and finishing with an _end_ or _stop_ bit. The receiving end synchronises to the start bit, samples (measures) the line at periods when it's known to be stable (this is why a rate of transmission must by known) and re-assembles the bits into a byte.
+
+It couldn't be simpler than that! So 10 bits for every 8-bit byte transmitted. The _start_ bit is `0` and the _end_ bit is 1.
+
+![UART protocol basic](http://upload.wikimedia.org/wikipedia/commons/3/3d/Charactercode.png)
+
+The UART line is logically _high_ when it is idle. This is why the start bit is `0` so the receiver can sample for this falling edge, and based on the transmission rate, know when to sample the middle of each bit period.
+
+![UART protocol diagram](http://www.societyofrobots.com/images/microcontroller_uart_async.gif)
+
+#### UART Protocol Implementation
+
+The major parts of a UART transmitter are
+
+* a state machine to organise when the start, data bits and stop bits are represented on the line
+* a clock division (counting) scheme to determine when to change the output bit when transmitting
+
+#### Clock divider
+
+The _baud_ rate (bit rate) we'll use in `115200`.
+
+The board's 50MHz clock must be divided down to a rate which will allow us to transmit.
+
+A common function is used to calculate the _baud divider_:
+
+> divisor = system_clock_rate / (16 x baud_rate)
+
+So for us this is
+
+> 50,000,000 / (16 x 115200) = 50,000,000 / 1843200 = 27.12
+
+So we should divide the incoming clock by 27 and control the states of our state machine with that.
