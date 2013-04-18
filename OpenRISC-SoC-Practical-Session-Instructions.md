@@ -572,3 +572,15 @@ LEDs 3 = X (negative)
 LEDs 4 = Y (negative)
 
 LEDs 5 = Z (negative)
+
+## Tap-detection demo
+
+> (gdb) make simple_spi-adxl345fancy.elf
+
+> (gdb) file simple_spi-adxl345fancy.elf
+
+> (gdb) load
+
+> (gdb) c
+
+Now double-tap the top of the board with a pen to see the LED pattern switch.
