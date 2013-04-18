@@ -279,16 +279,17 @@ The major parts of a UART transmitter are
 
 #### Clock divider
 
-The _baud_ rate (bit rate) we'll use in `115200`.
+The _baud_ rate (bit rate) we'll use in `115200`. That's a transmission rate of 115200 bits a second. So
 
-The board's 50MHz clock must be divided down to a rate which will allow us to transmit.
+The board's 50MHz clock must be divided down to this rate to drive the transmit logic.
 
-A common function is used to calculate the _baud divider_:
+####
 
-> divisor = system_clock_rate / (16 x baud_rate)
+Build a system which takes the 50MHz clock and generates a 115.2kHz clock.
 
-So for us this is
+Use this to run a state machine which
 
-> 50,000,000 / (16 x 115200) = 50,000,000 / 1843200 = 27.12
-
-So we should divide the incoming clock by 27 and control the states of our state machine with that.
+* starts off by transmitting the data 0x30 (ASCII '0') after reset
+* then detects if the pushbutton 1 (Key 1) has been pressed, and if so
+** increment the data by 1
+** retransmits this new data
