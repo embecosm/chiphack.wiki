@@ -268,6 +268,8 @@ It couldn't be simpler than that! So 10 bits for every 8-bit byte transmitted. T
 
 The UART line is logically _high_ when it is idle. This is why the start bit is `0` so the receiver can sample for this falling edge, and based on the transmission rate, know when to sample the middle of each bit period.
 
+**The data is transmitted _least significant bit_ first.**
+
 ![UART protocol diagram](http://www.societyofrobots.com/images/microcontroller_uart_async.gif)
 
 #### UART Protocol Implementation
