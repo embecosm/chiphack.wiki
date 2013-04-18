@@ -462,7 +462,7 @@ One of several things could go wrong here.
 
 ## Connecting the debug proxy
 
-From within the OpenOCD directory (presumably `$HOME/openOCD`) run:
+From within the OpenOCD directory (presumably `$HOME/or1k/openOCD`) run:
 
 > sudo ./src/openocd -f ./tcl/interface/altera-usb-blaster.cfg -f altera-dev.tcl
 
