@@ -222,8 +222,11 @@ Do one or both of the following
 
 Output a [Fibonacci](http://en.wikipedia.org/wiki/Fibonacci_number) number update on the LEDs (in binary) whenever ```KEY1``` is pressed. Reset the pattern when ```KEY0``` is pressed. When the Fibonacci number exceeds what can be displayed on the LEDs, display a unique pattern (such as blinking all LEDs multiple times) on the LEDs, then reset.
 
-Hints:
-* Create a state diagram on paper before coding
+Example state diagram (can be done differently and more efficiently):
+
+![Fibonacci state diagram](https://github.com/embecosm/chiphack/blob/master/media/fibonacci_state_diagram.png?raw=true)
+
+
 
 #### Example 4 -- padlock
 
