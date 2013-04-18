@@ -283,7 +283,7 @@ The _baud_ rate (bit rate) we'll use in `115200`. That's a transmission rate of 
 
 The board's 50MHz clock must be divided down to this rate to drive the transmit logic.
 
-####
+#### What to design
 
 Build a system which takes the 50MHz clock and generates a 115.2kHz clock.
 
