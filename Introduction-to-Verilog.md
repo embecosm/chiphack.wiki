@@ -293,3 +293,4 @@ Use this to run a state machine which
 * then detects if the pushbutton 1 (Key 1) has been pressed, and if so
 ** increment the data by 1
 ** retransmits this new data
+* Once the data reaches the value 0x7a, the next value should again be 0x30
