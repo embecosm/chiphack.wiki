@@ -211,7 +211,8 @@ Create a lower frequency clock from the main 50 MHz clock and output a pattern o
 Create a single pulse of a particular clock period from an incoming pushbutton signal
 
 Edge detect circuit:
-![edge detect circuit](https://github.com/embecosm/chiphack/blob/master/media/edge_detect.png)
+![asdas](https://raw.github.com/embecosm/chiphack/master/media/edge_detect.png)
+![edge detect circuit](https://raw.github.com/embecosm/chiphack/master/media/edge_detect.png)
 
 ### Semi hand-held example -- logic 
 
