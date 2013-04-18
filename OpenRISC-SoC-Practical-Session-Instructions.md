@@ -134,6 +134,7 @@ The following commands will build the tool chain (starting in the `$HOME/or1k` d
 > mkdir bld-or1k-src bld-or1k-gcc
 
 > cd bld-or1k-src
+
 > ../or1k-src/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-shared 
 > --disable-itcl --disable-tk --disable-tcl --disable-winsup --disable-libgui --disable-rda 
 > --disable-sid --disable-sim --disable-gdb --with-sysroot --disable-newlib --disable-libgloss --disable-werror
@@ -145,6 +146,7 @@ The following commands will build the tool chain (starting in the `$HOME/or1k` d
 > \# Build gcc
 
 > cd ../bld-or1k-gcc
+
 > ../or1k-gcc/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-languages=c 
 > --disable-shared --disable-libssp
 
@@ -169,8 +171,7 @@ The following commands will build the tool chain (starting in the `$HOME/or1k` d
 
 > cd ../bld-or1k-gcc
 
-> ../or1k-gcc/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-languages=c,c++ --disable-shared \
-> --disable-libssp --with-newlib
+> ../or1k-gcc/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-languages=c,c++ --disable-shared --disable-libssp --with-newlib
 
 > make
 
