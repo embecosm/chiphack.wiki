@@ -362,7 +362,7 @@ And we will see the hello world!
 
 We can now simulate a hello world over the UART. Add the following to `or1k-simple.c`:
 
-* `#include "uart.h"` and `include "board.h"` before the printf include
+* `#include "uart.h"` and `#include "board.h"` before the printf include
 * call `uart_init(0);` as the first thing in `main()`
 
 eg.:
@@ -399,7 +399,9 @@ Running and generating the VCD:
 
 > make rtl-test TEST=or1k-simple VCD=1
 
-We can then look at the UART lines, and the processor's data accesses to the UART core over the bus. **This may take a little while to run on slower PCs**
+We can then look at the UART lines, and the processor's data accesses to the UART core over the bus. 
+
+**This may take a little while to run on slower PCs**
 
 ![GTKWave showing SoC transmitting UART](http://juliusbaxter.net/images/gtkwave-uart1.png)
 
