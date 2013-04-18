@@ -162,24 +162,33 @@ assign UNLOCKED = state;
 parameter LOCKED_STATE=1'b0, UNLOCKED_STATE = 1'b1;
 
 always @(posedge CLOCK) begin
-  case (state)
-    LOCKED_STATE:
-    begin 
-      if (coin == 1'b1)
-        state <= UNLOCKED;
-    end
-    
-    UNLOCKED_STATE: 
-    begin
-      if (push == 1'b1)
-         state <= LOCKED;
-    end
+  if (reset) state <= next_state;
+  else state <= LOCKED;
+end
 
-    default:  
-    begin
-      // ALWAYS have a default for a case statement!
-      state <= LOCKED;
-    end
+always @(posedge CLOCK) begin
+  if (reset) next_state <= LOCKED_STATE;
+  else
+    case (state)
+
+      LOCKED_STATE:
+      begin 
+        if (coin == 1'b1)
+          next_state <= UNLOCKED;
+      end
+    
+      UNLOCKED_STATE: 
+      begin
+        if (push == 1'b1)
+           next_state <= LOCKED;
+      end
+
+      default:  
+      begin
+        // ALWAYS have a default for a case statement,
+        // even if all possible cases are covered
+        next_state <= LOCKED;
+      end
   endcase
 end
 ```
@@ -226,19 +235,18 @@ Example state diagram (can be done differently and more efficiently):
 
 ![Fibonacci state diagram](https://github.com/embecosm/chiphack/blob/master/media/fibonacci_state_diagram.png?raw=true)
 
-
-
 #### Example 4 -- padlock
 
 Using the switches, LEDs and pushbuttons, implement a 4-bit 4-gidit lock. Each combination digit is entered using the switches and a press of ```KEY1```. A pattern should let the user know whether the combination succeeded or failed. (Watch out for insecure implementations!) Extra credit for locking the interface after three wrong attempts. Super extra credit for allowing the user to re-set the initial combination after a successful entry.
 
 Hints:
-* Start by connecting the each switch to an LED and see if it turns on/off when the switch is moved positions
-* Create a state diagram on paper before coding
+* Start by connecting each switch to an LED and see if it turns on/off when the switch is moved positions
+* Create a state diagram on paper before starting to coding
+* An example design can be found in the repo; use it if you're stuck, or as a starting point
 
 ### On your own!
 
-Create a 4-bit [arithmetic logic unit](http://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) using the LEDs, pushbutton and switches. The ALU should support addition, subtraction, multiplication, and division of 4-bit numbers.
+Create a 4-bit [arithmetic logic unit](http://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) using the LEDs, pushbutton and switches. The ALU should support addition, subtraction, multiplication, and division of 4-bit numbers. Use the switches and pushbuttons as for digit and arithmetic operation choice. Use the LEDs for displaying status and results. 
 
 ### Advanced
 
