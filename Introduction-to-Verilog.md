@@ -205,7 +205,7 @@ Ask yourself
 
 _Don't freak out if you get a gazillion warnings; it's perfectly normal in this world of FPGA tools!_
 
-Other than searching for the error message, http://electronics.stackexchange.com or http://stackoverflow.com are good places to find and ask questions.
+Other than searching for the error message, http://electronics.stackexchange.com or http://stackoverflow.com are good places to find and ask questions. A concise, but comprehensive, guide to Verilog can be found here: [http://www.doe.carleton.ca/~jknight/97.478/PetervrlK.pdf](http://www.doe.carleton.ca/~jknight/97.478/PetervrlK.pdf)
 
 ## Exercises 
 
