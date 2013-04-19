@@ -1,24 +1,18 @@
 Welcome to the Chip Hack wiki!
 
 ## Schedule
+_Note that timings are approximate and details subject to change!_
 
-Saturday 20th and Sunday 21st April 2013
+### Saturday 20th April 2013 (10:00-17:00)</h3>
 
-### Saturday morning:
-* 10:00 -- 10:30: Omer - FPGA concepts and workflow intro
-* 10:30 -- 11:00: Saar - [Introduction to Verilog](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog)
+Day one will commence with an FPGA primer and introduction to the [Verilog](http://en.wikipedia.org/wiki/Verilog) HDL. Following which participants will learn by example through a series of increasingly complex hands-on projects, starting with a simple LED-based counter which can be incremented and decremented using push buttons. (See [Introduction to Verilog](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog).)
 
-### Saturday afternoon
-* Workshop?
-* Demos?
+### Sunday 21st April 2013 (10:00-16:00)
+The morning of day two will be spent implementing a [UART](http://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter) transmitter, and for the more ambitious a UART receiver also if time permits.
 
-### Sunday morning
-* Workshop?
-* Demos?
+In the afternoon there will be an introduction to the [OpenRISC](http://en.wikipedia.org/wiki/OpenRISC) Reference Platform system-on-chip (ORPSoC), and a practical exercise in which participants will program their boards with an ORPSoC configuration and run bare metal code on the processor! (See [OpenRISC SoC on FPGA](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-Practical-Session-Instructions).)
 
-### Sun afternoon:
-* Julius - [OpenRISC SoC on FPGA](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-on-FPGA)
-* Jeremy - Brief intro to modelling
+The event will close with an introduction to the use of Verilog in creating software models of processor designs that are capable of running programs and having a debugger attached to them.
 
 ## Hardware
 
@@ -26,13 +20,6 @@ Embecosm will supply 10x DEO Nano and it is suggested that people work in groups
 
 ## Software
 
-Quartus II Web Edition? Anything else?
-
-## Projects
-
-* edge detect circuit
-* pushbutton debouncer (Saar)
-* LFSR design
-* OpenRISC CPU and SoC running software
-
-[Organisation](https://github.com/embecosm/chiphack/wiki/Organisation)
+* Quartus II Web Edition
+* ModelSim Altera Starter Edition
+* OpenRISC 1000 toolchain
