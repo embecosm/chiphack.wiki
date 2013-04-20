@@ -70,8 +70,8 @@ Creating a module:
 ```
 module <module_name> (
   input  [nn:mm] <port_name_1>,
-  output [nn,mm] <port_name_2>
-  ...
+  output [nn:mm] <port_name_2>
+  ..
 );
 
   ...
@@ -85,7 +85,7 @@ or
 module (<port_name_1>, <port_name_2> ...);
 
   input  [nn:mm] <port_name_1>;
-  output [nn,mm] <port_name_2>;
+  output [nn:mm] <port_name_2>;
 
   ...
 
