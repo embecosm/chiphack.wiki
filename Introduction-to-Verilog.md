@@ -297,3 +297,50 @@ Use this to run a state machine which
  * increment the data by 1
  * retransmits this new data
 * Once the data reaches the value 0x7a, the next value should again be 0x30
+
+A majority of the design has been provided. You will have to:
+
+* Determine the number at which the clock divider should wrap
+* Finish the state machine to control the states transmitting the start, 8 data, and stop bits.
+
+A testbench is provided in uart_tb.v, which will decode the the UART transmission, and finish when it detects a successful transmission of the entire sequence from 0x30, to 0x7a and back to 0x30.
+
+#### Simulating
+
+For **Linux**:
+
+To run the testbench, simply type:
+
+> make run
+
+If successful you will see the decoded UART transmit for each character stream out.
+
+For **Windows**:
+
+Please load the uart.v and uart_tb.v into  a Quartus project and simulate using the usual methods.
+
+#### Building
+
+For **Linux**:
+
+In the uart/ directory, a uart.tcl file and Makefile will allow you to build and program the FPGA from the command line with
+
+> make pgm
+
+For **Windows**: 
+
+Please configure the design using the Quartus IDE.
+
+The uart.qpf and uart.qsf files may of some value to indicate the pins mappings.
+
+#### Attached UART to the PC
+
+Getting UART output back to your PC requires 2 steps:
+
+* Making the physical connection between the board and the PC
+* Getting the PC software to read the UART input
+
+Attaching the Embecosm UART module to the board is done by attaching it so the `GND` pin is on pin 12 of the JP2 (GPIO-1) header. [See this guide for a pinout diagram](http://semilleroadt.upbbga.edu.co/Archivos_Generales/DE0-Nano%20pinout.pdf)
+
+![UART board connection](https://github.com/embecosm/chiphack/blob/master/src/verilog_sessions/uart/de0-nano-embecosm-uart.jpg?raw=true)
+
