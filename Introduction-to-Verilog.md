@@ -333,7 +333,7 @@ Please configure the design using the Quartus IDE.
 
 The uart.qpf and uart.qsf files may of some value to indicate the pins mappings.
 
-#### Attached UART to the PC
+#### Attaching UART to the PC
 
 Getting UART output back to your PC requires 2 steps:
 
@@ -344,3 +344,32 @@ Attaching the Embecosm UART module to the board is done by attaching it so the `
 
 ![UART board connection](https://github.com/embecosm/chiphack/blob/master/src/verilog_sessions/uart/de0-nano-embecosm-uart.jpg?raw=true)
 
+Then attach the UART board to the PC via a USB cable.
+
+#### Running UART terminal software
+
+**Linux**:
+
+We can monitor the UART by running the _screen_ tool. We will assume the UART device has appeared in the system's /dev directory as `/dev/ttyUSB0`. We will use the buad rate (as already mentioned) of **115200**.
+
+> screen /dev/ttyUSB0 115200
+
+If `screen` exits citing permissions errors, run the following:
+
+> sudo chmod a+rwx /dev/ttyUSB0
+
+.. and try launching screen again.
+
+**Note**: To _exit_ screen once you're done, press: `ctrl+a` then `k` and `y` for _yes_ to _Really kill this window [y/n]_.
+
+Optionally, if you _don't_ have `screen` installed you can try
+
+> cat /dev/ttyUSB0
+
+**Windows**:
+
+Try connecting to the board via Hyperterminal.
+
+#### Stimulate the UART
+
+Press **KEY1** to make the UART transmit the next chracter. You should see it turn up on the UART console, and see the LEDs increment showing the value last transmitted.
