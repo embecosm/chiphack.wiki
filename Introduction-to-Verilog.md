@@ -152,18 +152,19 @@ module turnstile (
   input CLOCK,
   input PUSH,
   input COIN,
+  input reset,
   output UNLOCKED
 );
 
-reg state
+reg state, nextstate;
 
 assign UNLOCKED = state;
 
 parameter LOCKED_STATE=1'b0, UNLOCKED_STATE = 1'b1;
 
 always @(posedge CLOCK) begin
-  if (reset) state <= next_state;
-  else state <= LOCKED;
+  if (!reset) state <= next_state;
+  else state <= LOCKED_STATE;
 end
 
 always @(posedge CLOCK) begin
