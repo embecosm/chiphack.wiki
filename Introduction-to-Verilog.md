@@ -368,7 +368,7 @@ Optionally, if you _don't_ have `screen` installed you can try
 
 **Windows**:
 
-Try connecting to the board via Hyperterminal.
+Try connecting to the board via putty.
 
 #### Stimulate the UART
 
