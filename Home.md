@@ -3,11 +3,11 @@ Welcome to the Chip Hack wiki!
 ## Schedule
 _Note that timings are approximate and details subject to change!_
 
-### Saturday 20th April 2013 (10:00-17:00)</h3>
+### Saturday 24th May 2014 (10:00-17:00)
 
 Day one will commence with an FPGA primer and introduction to the [Verilog](http://en.wikipedia.org/wiki/Verilog) HDL. Following which participants will learn by example through a series of increasingly complex hands-on projects, starting with a simple LED-based counter which can be incremented and decremented using push buttons. (See [Introduction to Verilog](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog).)
 
-### Sunday 21st April 2013 (10:00-16:00)
+### Sunday 25th May 2014 (10:00-16:00)
 The morning of day two will be spent implementing a [UART](http://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter) transmitter, and for the more ambitious a UART receiver also if time permits.
 
 In the afternoon there will be an introduction to the [OpenRISC](http://en.wikipedia.org/wiki/OpenRISC) Reference Platform system-on-chip (ORPSoC), and a practical exercise in which participants will program their boards with an ORPSoC configuration and run bare metal code on the processor! (See [OpenRISC SoC on FPGA](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-Practical-Session-Instructions).)
@@ -16,10 +16,17 @@ The event will close with an introduction to the use of Verilog in creating soft
 
 ## Hardware
 
-Embecosm will supply 10x DEO Nano and it is suggested that people work in groups of 3-4, unless they bring their own hardware along and prefer to work alone.
+The workshop will be based around the Altera [DE0-Nano](http://www.altera.co.uk/education/univ/materials/boards/de0-nano/unv-de0-nano-board.html), a highly capable but affordable FPGA development board that features a device with 22,320 logic elements, along with buttons, switches, LEDs, ADC, accelerometer and I/O pins.
+
+It is suggested that participants purchase their own DE0-Nano from a supplier such as [RS Components](http://uk.rs-online.com/web/p/programmable-logic-development-kits/7689039/) or [Farnell](http://uk.farnell.com/terasic-technologies/p0082/ep4ce22f17c6n-de0-nano-dev-kit/dp/2076463). A limited number of boards will be made available by [Embecosm](http://embecosm.com) for those without their own, however, should the majority not bring hardware some may have to work in small groups.
+
+A laptop computer with a USB port will be required.
+
 
 ## Software
 
-* Quartus II Web Edition
-* ModelSim Altera Starter Edition
+* Quartus II Web Edition [(Download)](http://dl.altera.com/?edition=web)
+* ModelSim Altera Starter Edition [(Download)](http://dl.altera.com/?product=modelsim_ae#tabs-2)
 * OpenRISC 1000 toolchain
+
+**Please note that the software should be installed in advance!**
