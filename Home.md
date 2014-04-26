@@ -27,6 +27,6 @@ A laptop computer with a USB port will be required.
 
 * Quartus II Web Edition [(Download)](http://dl.altera.com/?edition=web)
 * ModelSim Altera Starter Edition [(Download)](http://dl.altera.com/?product=modelsim_ae#tabs-2)
-* OpenRISC 1000 toolchain
+* OpenRISC 1000 toolchain [(Instructions here)](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-Practical-Session-Instructions#installing-the-required-components)
 
 **Please note that the software should be installed in advance!**
