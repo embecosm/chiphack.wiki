@@ -127,6 +127,10 @@ We will install the tool chain into `/opt/or1k-toolchain`. Make sure that direct
 
 The following commands will build the tool chain (starting in the `$HOME/or1k` directory):
 
+> \# First add the tool chain path to the shell's PATH variable (it's likely this directory won't exist yet but it will be created during the course of the install process)
+
+> export PATH=$PATH:/opt/or1k-toolchain/bin
+
 > \# Build the first set of tools, binutils etc.
 
 > \# NOTE: on 32-bit machines --disable-werror is needed due to an enum acting as bit mask is considered signed
@@ -153,10 +157,6 @@ The following commands will build the tool chain (starting in the `$HOME/or1k` d
 > make
 
 > make install
-
-> \# Now add the tool chain path to the shell's PATH variable
-
-> export PATH=$PATH:/opt/or1k-toolchain/bin
 
 > \# build newlib and gdb (without or1ksim in this case)
 
