@@ -241,6 +241,8 @@ Go into the OpenOCD directory and, the very first time, you must bootstrap it:
 
 > ./bootstrap
 
+You may need to install libtool to run this bootstrap process.
+
 Once that is finished, configure and compile it:
 
 > ./configure --enable-usb_blaster_libftdi --enable-adv_debug_sys --enable-altera_vjtag --enable-maintainer-mode
