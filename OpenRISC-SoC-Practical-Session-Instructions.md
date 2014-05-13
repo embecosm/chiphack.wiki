@@ -241,7 +241,7 @@ Go into the OpenOCD directory and, the very first time, you must bootstrap it:
 
 > ./bootstrap
 
-You may need to install libtool to run this bootstrap process.
+You may need to install `libtool` and `autoconf` via your package manager to run this bootstrap process.
 
 Once that is finished, configure and compile it:
 
