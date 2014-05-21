@@ -24,7 +24,7 @@ It is recommended the following development tools and libraries are installed. T
 
 Under Ubuntu, apt-get the following:
 
-> sudo apt-get -y install build-essential make gcc g++ flex bison patch texinfo libncurses5-dev libmpfr-dev libgmp3-dev libmpc-dev libzip-dev python-dev libexpat1-dev libftdi-dev libtool autoconf libftdi-dev subversion
+> sudo apt-get -y install build-essential make gcc g++ flex bison patch texinfo libncurses5-dev libmpfr-dev libgmp3-dev libmpc-dev libzip-dev python-dev libexpat1-dev libftdi-dev libtool autoconf libftdi-dev subversion libelf-dev elfutils
 
 ## OpenRISC GNU tool chain precompiled for 32-bit Linux
 
