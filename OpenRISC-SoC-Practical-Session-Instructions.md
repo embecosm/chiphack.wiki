@@ -130,34 +130,46 @@ This file can be opened with a [waveform viewer](http://en.wikipedia.org/wiki/Wa
 
  >  gtkwave build/mor1kx-generic/sim-icarus/testlog.vcd
 
+In the hierarchy browser window in the top left-hand corner of the window, expand `orpsoc_tb` and then `dut` (this is an acronym of _design under test_, a commonly used term for the thing we're testing). Highlight the `mor1kx0` instance to get a list of its signals in the window below.
+
+Select the signals beginning with `iwbm...` (click then shift+click) and click the `Insert` button below that pane. Do the same again for the `dwbm...` signals. This should make some signals appear in the waveform frame on the right. These signals are the _instruction bus_ and _data bus_ of the processor. They are separate buses, showing off the [Harvard architecture](http://en.wikipedia.org/wiki/Harvard_architecture) of the processor, that is they have separate access buses for instruction and data.
+
+Click the zoom out button (minus sign icon) to zoom out and show the first
+
+![GTKWave showing a trace of the mor1kx-generic system booting up](https://googledrive.com/host/0B8QBx9Nr1WjyeVlGNUlHT0tyTzQ/fusesoc-mor1kx-generic-booting.PNG)
+
+The above screenshot shows the first few accesses on the instruction bus, with the processor fetching the first number of instructions. Zooming out further will show the processors activity becomes less regular eventually. This is due to the processor executing from its cache and performing things like data accesses. 
+
+This is a [_fully synchronous_](http://en.wikipedia.org/wiki/Synchronous_circuit) system, all running from the same [clock](http://en.wikipedia.org/wiki/Clock_signal#Digital_circuits). All operations occur in lock step with this clock. Add it to the waveform to see each of the bus's signals changing on each [rising edge](http://en.wikipedia.org/wiki/Signal_edge).
+
+The following image shows the change in instruction bus behaviour when the processor's cache is enabled and it begins to perform _burst Wishbone accesses_ to fill its cache RAM. 
+
+![GTKWave showing a trace of the mor1kx-generic enable its cache](https://googledrive.com/host/0B8QBx9Nr1WjyeVlGNUlHT0tyTzQ/fusesoc-mor1kx-generic-enabling-cache.PNG)
+
+You can inspect the source for the cores under `build/mor1kx-generic/src/`. FuseSoC will copy what it needs into a temporary directory to build the system.
+
+The following shows the processor's [arithmetic logic unit (ALU)](http://en.wikipedia.org/wiki/Arithmetic_logic_unit) doing some operations such as addition, [logical AND] (http://en.wikipedia.org/wiki/AND_gate) and [logical OR](http://en.wikipedia.org/wiki/OR_gate) on the 2 values `a` and `b` which are input from the processor's control logic. The result can be seen in the `alu_result_o[31:0]` signal.
+
+![GTKWave showing a trace of the mor1kx-generic crunching numbers](https://googledrive.com/host/0B8QBx9Nr1WjyeVlGNUlHT0tyTzQ/fusesoc-mor1kx-generic-alu.PNG)
+
 
 # Building and running on DE0 Nano
 
 The next section will focus on building and running the system on the DE0 Nano.
 
-The DE0 Nano source is under the `mor1kx-dev-env/boards/altera/de0_nano`
-
 ## Synthesis
 
-To synthesise the design using the Quartus tools we want to go into `mor1kx-dev-env/boards/altera/de0_nano/syn/quartus/run`
+Here we will build the `de0_nano` system with the following command
 
-First it's best to clean everything:
+> fusesoc build de0_nano
 
-> make clean clean-sw
-
-Here we simply run:
-
-> make asm
-
-This will work as long as the `$ALTERA_PATH` is configured correctly.
-
-This will generate an `orpsoc.sof` file which cna be programmed onto the board
+[Ensure you have all of the required tools and they have been installed correctly.] (https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#altera-quartus-tools)
 
 ## Programming the board
 
 In the synthesis directory, there is also a makefile recipe for programming the board:
 
-> make pgm
+> fusesoc pgm de0_nano
 
 One of several things could go wrong here.
 
@@ -165,7 +177,7 @@ One of several things could go wrong here.
 
 > killall jtagd
 
-> sudo /opt/altera/12.1sp1/quartus/bin/jtagd
+> sudo /opt/altera/13.1/quartus/bin/jtagd
 
 * Another problem might be that the OpenOCD debugger is still using the JTAG/USB port - exiting OpenOCD will fix this
 
@@ -217,82 +229,3 @@ Read memory with `x <addr>` eg:
 
 See [this table of GDB commands](http://opencores.org/or1k/ORPSoC_Board_Software_Debugging#GDB_commands_table) for further information.
 
-## Compiling and running software
-
-We can compile software and load software from within GDB.
-
-Some software we can run on the board to flash the LEDs is in the board's sw/tests/gpio/board directory:
-
-> (gdb) cd ~/or1k/mor1kx-dev-env/boards/altera/de0_nano/sw/tests/gpio/board/
-
-> (gdb) make gpio-blink.elf
-
-Now tell GDB to use this compiled binary:
-
-> (gdb) file gpio-blink.elf
-
-Download the file to the system's memory
-
-> (gdb) load
-
-This will also set the CPU's program counter (PC) to point to the start address
-
-Finally - run the program!
-
-> (gdb) c
-
-....
-
-Press ctrl+c to stall the processor and regain control of the GDB console.
-
-## GPIO interrupt test
-
-Now build and load the `gpio-int` test to demonstrate a pushbutton triggering an interrupt:
-
-> (gdb) make gpio-int.elf
-
-> (gdb) file gpio-int.elf
-
-> (gdb) load
-
-> (gdb) c
-
-Now press pushbutton 1 (marked KEY1) on the board to toggle an LED. Actually we are doing edge detection in the GPIO peripheral core. On the button being pressed we then install an interrupt handler for when it is released.
-
-## Accelerometer demo
-
-> (gdb) cd ~/or1k/mor1kx-dev-env/boards/altera/de0_nano/sw/tests/simple_spi/board/
-
-> (gdb) make simple_spi-adxl345.elf
-
-> (gdb) file simple_spi-adxl345.elf
-
-> (gdb) load
-
-> (gdb) c
-
-This software is communicating with the [ADXL345 accelerometer](https://www.sparkfun.com/products/9836) and reading the X, Y and Z axis acceleration readings, determining which is greatest (and therefore, when at rest, perpendicular to earth's gravity).
-
-LEDs 0 = X (positive)
-
-LEDs 1 = Y (positive)
-
-LEDs 2 = Z (positive)
-
-LEDs 3 = X (negative)
-
-LEDs 4 = Y (negative)
-
-LEDs 5 = Z (negative)
-
-## Tap-detection demo
-
-> (gdb) make simple_spi-adxl345fancy.elf
-
-> (gdb) file simple_spi-adxl345fancy.elf
-
-> (gdb) load
-
-> (gdb) c
-
-Now double-tap the top of the board with a pen to see the LED pattern switch.
