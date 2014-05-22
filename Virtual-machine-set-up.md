@@ -4,7 +4,7 @@ This page will indicate how to configure and run the VM (virtual machine) which 
 
 The VM runs on [Oracle's VirtualBox] (https://www.virtualbox.org/wiki/VirtualBox) software. You will need to install this and a couple of add-ons for your platform.
 
-The VM has the [Ubuntu 14.04] (http://www.ubuntu.com/) operating system installed, along with everything described on the [OpenRISC tools install page] (https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install). It is set up and ready to go. All you need to do is get the VM running. You may need the username and password. They are
+The VM has the 32-bit [Ubuntu 14.04] (http://www.ubuntu.com/) operating system installed, along with everything described on the [OpenRISC tools install page] (https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install). It is set up and ready to go. All you need to do is get the VM running. You may need the username and password. They are
 
 **User:** openrisc
 
