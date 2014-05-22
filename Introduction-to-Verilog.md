@@ -24,9 +24,13 @@ We use Verilog to _describe_ hardware
 ### Wires
 
 Wires connect logic elements.
+
 Wires have no memory.
+
 Wire 'state' is determined by what 'drives' them.
+
 In reality, wires will have a state of  ```1``` or ```0```.
+
 In simulation, wires could have a state of ```X``` (unknown), which often means that the driver of the wire hasn't been initialised.
 
 ### Edge triggered flip-flop / register
@@ -38,6 +42,9 @@ Elementary single bit memory unit
 (Latches are considered harmful)
 
 ### Lookup table (LUT)
+
+![LUT](http://breadboardgremlins.files.wordpress.com/2013/01/logic-cell.png)
+<br><sub>[source: http://breadboardgremlins.files.wordpress.com/2013/01/logic-cell.png]</sub>
 
 Elementary logic unit
 
@@ -73,11 +80,16 @@ Creating a module:
 
 ```
 module <module_name> (
+  // declare ports
   input  [nn:mm] <port_name_1>,
   output [nn:mm] <port_name_2>
-  ..
+  ...
 );
+  // instantiate registers
+  // name wires
+  ...
 
+  // logic goes here
   ...
 
 endmodule
@@ -105,46 +117,58 @@ endmodule
 
 #### Blocking assignment:
 ```
+`define ROUNDS 32
+a = `ROUNDS;
+b = a / 4;
+
 b = a;
 c = b;
-r = `ROUNDS;
 ```
+What is the value of ```b``` and ```c```?
 
 #### Non-blocking assignment:
 ```
 b <= a;
 c <= b;
 ```
+What is the value of ```b``` and ```c```?
 
 _Always use non-blocking assignments!_
-(unless it's in a testbench)
+(unless they're in a testbench and you need a sequence of operations)
 
 #### Values
 
 Think in bits!
 
-In an FPGA every memory bit is either at a state of ```0``` or ```1```
+In an FPGA every memory bit (register, flip-flop) is at a state of either ```0``` or ```1```
 
 Values can be expressed in several ways:
 
 ```
-a = 10;
-b = 4'b1010;
-c = 4'd10;
-d = 4'hA;
-e = {2'b10, 2'b10};
-f = {1'b1, 1'b0, 1'b1, 1'b0};
+a <= 10; // decimal
+b <= 4'b1010; // binary
+c <= 4'd10; // binary
+d <= 4'hA; // hex
+e <= {2'b10, 2'b10};
+f <= {1'b1, 1'b0, 1'b1, 1'b0};
 ```
-
 all represent the same _bit sequence_.
+
+```
+g <= ~4'h5;
+h <= 4'hE & 4'b1011
+i <= 4'd9 | 4'h3
+j <= 4'b0101 ^ 4'b1111
+```
+all result in the same _bit sequence_.
 
 In simulation you'll get a value of ```X``` ('undetermined') if no initial value has been set. Again, in the FPGA it will be either a ```0``` or ```1```.
 
 ## Be sync'd
 
-FPGA code is almost always synchronous, which means that events only happen on clock edges.
+FPGA code is almost always synchronous, which means that events happen on clock edges. The rest of the time, signals propagate through the device and through logic.
 
-_Always think about the clock_; nothing happens without it
+_Always think about the clock_; nothing happens without it.
 
 Since everything runs all the time, we use 'states' to determine when to evaluate an input signal and when to change an output. All but the very basic HDL code has '[finite state machines](http://en.wikipedia.org/wiki/Finite-state_machine)' that control the behaviour of the design.
 
