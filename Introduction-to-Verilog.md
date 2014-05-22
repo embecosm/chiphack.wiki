@@ -156,11 +156,19 @@ all represent the same _bit sequence_.
 
 ```
 g <= ~4'h5;
-h <= 4'hE & 4'b1011
-i <= 4'd9 | 4'h3
-j <= 4'b0101 ^ 4'b1111
+h <= 4'hE & 4'b1011;
+i <= 4'd9 | 4'h3;
+j <= 4'b0101 ^ 4'b1111;
 ```
 all result in the same _bit sequence_.
+
+```
+reg [03:00] temp, result;
+
+temp <= 4'd9 + 4'd7;
+result <= temp & 4'h3;
+```
+What is the value of ```result```?
 
 In simulation you'll get a value of ```X``` ('undetermined') if no initial value has been set. Again, in the FPGA it will be either a ```0``` or ```1```.
 
@@ -180,7 +188,7 @@ module turnstile (
   input CLOCK,
   input PUSH,
   input COIN,
-  input reset,
+  input RESET,
   output UNLOCKED
 );
 
@@ -196,14 +204,15 @@ always @(posedge CLOCK) begin
 end
 
 always @(posedge CLOCK) begin
-  if (reset) next_state <= LOCKED_STATE;
+  if (reset) 
+    next_state <= LOCKED_STATE;
   else
     case (state)
 
       LOCKED_STATE:
       begin 
         if (coin == 1'b1)
-          next_state <= UNLOCKED;
+          next_state <= UNLOCKED_STATE;
       end
     
       UNLOCKED_STATE: 
