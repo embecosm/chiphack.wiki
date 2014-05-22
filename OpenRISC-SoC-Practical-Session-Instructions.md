@@ -52,169 +52,83 @@ There are several components which must be available for us to do this.
 
 [See the tools install guide page for all of the details] (https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install)
 
-# SoC simulation
+# Introduction to FuseSoc
 
-## or1k-basic on espresso core
+[FuseSoC](https://github.com/olofk/fusesoc) is a SoC development tool which aims to overcome some of the challenges faced by open source RTL development in a new and interesting way. It does this a number of ways. 
 
-We can simulate the RTL of the SoC with Icarus and view its internals.
+First it does it by by breaking the habit of a lot of IP development projects in the recent past which tended to centralise everything they needed into a single project, and instead it just relies on a description of where it can download the required portions of the design from, no matter where they reside (github, OpenCores SVN, Open Hardware Repository git, etc.). This, in a way, is a list of dependencies.
 
-We will run a technology-generic SoC build of the _espresso_ mor1kx core.
+FuseSoc handles both [IP cores](http://en.wikipedia.org/wiki/Semiconductor_intellectual_property_core#Soft_cores) and full [SoC designs](http://en.wikipedia.org/wiki/System_on_a_chip#Structure) and can be configured to fully automate the simulation, verification and synthesis of them. It refers to IP blocks as `cores` and collections of them used to form a bigger design, a `system`.
 
-> cd boards/generic/mor1kx-espresso/sim/run
+It is currently a command-line driven tool (and I'm sure the developers would be open to the offer of someone to develop a GUI interface). The following tutorial will use FuseSoC to simulate a generic SoC based around the OpenRISC processor, and then build a design for the DE0 nano, download it to the board and we'll attach the software debugger to it and watch it step through code.
 
-> make rtl-test VCD=1
+# Getting ready to work with FuseSoC
 
-This will run a simulation, and the `VCD=1` option will create a file known as a _value change dump_ which records the status of every signal in the design for viewing afterwards.
+You will require both the FuseSoC and orpsoc-cores source from github. If you haven't already, [go and download these](https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#fusesoc).
 
-If everything went OK you should see:
+The default setup is to have the `fusesoc` and `orpsoc-cores` directories next to each other. If you have this setup then running from the `fusesoc` directory will work out of the box as it has a default `fusesoc.conf` which assumes this. Otherwise you will need to edit the `fusesoc.conf` file to point to where your `orpsoc-cores` directory by setting the `cores_root` and `systems_root` paths in that file.
 
-> * Starting simulation of ORPSoC RTL.
+You should be able to run the following command see it print out a list of IP cores it knows about thanks to the configuration files in `orpsoc-cores`:
 
-> * Test: or1k-basic
+ > fusesoc list-cores
 
-> * VCD in ../out/or1k-basic.vcd
+# Simulating a generic OpenRISC system
 
-> VCD info: dumpfile ../out/or1k-basic.vcd opened for output.
+There is a generic "system" based on the [mor1kx processor](https://github.com/openrisc/mor1kx) containing a simple set up of the processor, some memory, a UART core and some [Wishbone interconnect](http://en.wikipedia.org/wiki/Wishbone_(computer_bus)) stitching it all together.
 
-> report(0x8000000d);
+We can simulate this, but really we need some software to run on it. So let's write a little _hello world_.
 
-> exit(0x00000000);
+## Compile an OpenRISC helloworld
 
-The `report()` functions lines are software indicating status. In this case it has sent the value `0x8000000d`, or a hexadecimal pseudo-representation of _GOOD_. The exit code is 0 meaning no errors.
+Write the following simple program into a file called `hello.c`
 
-The software run by the processor in this test is in `mor1kx-dev-env/sw/tests/or1k/sim/or1k-basic.S`. It a test of a lot of basic instructions such as flag setting, jumping and arithmetic.
+```C
+#include <stdio.h>
 
-The results of the test are in the directory called `out/` parallel to the `run/` directory.
+int main(void)
+{
+    printf("Hello world, from an OpenRISC system!\n");
+    return 0;
+}
+```
 
-A trace of the processor's execution is created for each test, too. Inspect it with the following command
+Now compile it using the OpenRISC toolchain ([which you should have already installed](https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#installing-the-required-components)).
 
-> less ../out/or1k-basic-trace.log
+ > or1k-elf-gcc hello.c -o hello.elf
 
-The line has the format of an 'S' or 'U' to indicate whether the processor is in supervisor or user mode, the program counter (32-bits), the instruction for that PC (32-bits) the disassembly of the instruction, the result if any, and the status of the flag bit.
+## Run an OpenRISC helloworld on the mor1kx-generic system
 
-This pipeline has a _delay slot_ which means that each jump or branch instruction will have its following instruction also executed before the branch is taken. The mor1kx's _pronto espresso_ core does not use this delay slot behaviour.
+ > fusesoc sim mor1kx-generic --elf-load hello.elf
 
-We can load the VCD of the run with the following:
+You should then see the simulation load and issue a friendly greeting.
 
-> gtkwave ../out/or1k-basic.vcd
+```
+fusesoc sim mor1kx-generic --elf-load hello.elf
+orpsoc_tb.dut.mor1kx0.bus_gen.ibus_bridge: Wishbone bus IF is B3_REGISTERED_FEEDBACK
+orpsoc_tb.dut.mor1kx0.bus_gen.dbus_bridge: Wishbone bus IF is B3_REGISTERED_FEEDBACK
+Program header 0: addr 0x00000000, size 0x00006BEC
+Program header 1: addr 0x00008BEC, size 0x00000A00
+elf-loader: /home/openrisc/work/hello.elf was loaded
+Loading        9595 words
+Hello world, from an OpenRISC system!
+Closing RSP server
+```
 
-Once it has loaded we can navigate the hierarchy of the design. Expand the `orpsoc_testbench` and select the `dut` or _design under test_. Type in `i_or12` to the _Filter_ box and select those that come up and click _Insert_ to add them to the waveform.
+If you didn't then ensure you have the all of the tools installed. It helps to re-run after a failure with the `--force` flag.
 
-Use the plus and minus buttons to zoom in and out - at the beginning of a simulation signals are usually `X` which means undefined. They will not take a value until their reset condition has been met (an edge of the reset signal).
+## Inspect the internals of mor1kx-generic system via a waveform dump
 
-![GTKWave showing SoC VCD](http://juliusbaxter.net/images/gtkwave-1.png)
+We can re-run the same simulation of the system but this time observe its internals on a waveform view afterwards. Do this by adding the ``--vcd`` flag.
 
-Here we can see the system being taken out of reset (`wb_rst` going from 1 to 0) and the processor starting to fetch from its reset address `0x100`.
+ > fusesoc sim mor1kx-generic --elf-load hello.elf --vcd
 
-The bus interface (Wishbone bus protocol) is bursting in instructions from the memory, and we can see the first instruction request being acknowledged, or _acked_, by the bus slave and the address begins to change for the next instruction.
+The [VCD (Value Change Dump)](http://en.wikipedia.org/wiki/Value_change_dump) switch will cause the simulation to create the following file:
 
-Zooming out further shows the behaviour of the bus over a greater a mount of time, indicating just how much is going on in a simple test.
+`build/mor1kx-generic/sim-icarus/testlog.vcd`
 
-## or1k-simple on espresso core
+This file can be opened with a [waveform viewer](http://en.wikipedia.org/wiki/Waveform_viewer) such as [GTKWave](http://en.wikipedia.org/wiki/GTKWave), which [you should have installed earlier](https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#icarus-verilog-and-gtkwave).
 
-We can run arbitrary tests by specifying `TEST=<testname>` at runtime. For example, we can run the simplest test, `or1k-simple` like so:
-
-> make rtl-test TEST=or1k-simple VCD=1
-
-The software run by the processor in this test is in `mor1kx-dev-env/sw/tests/or1k/sim/or1k-simple.c`. It is just a C main() function. The C-runtime setup code is in `mor1kx-dev-env/sw/drivers/mor1kx/crt0.S`, an OR1K assembly file.
-
-We can modify this file to printf something to the screen during simulation.
-
-Open up the `mor1kx-dev-env/sw/tests/or1k/sim/or1k-simple.c` file and add the following:
-
-* `#include "printf.h"`
-* In the main loop do:
- * printf("Hello World from the OpenRISC!\n");
-
-The code should look something like this:
-
-> \#include "cpu-utils.h"
-
-> \#include "printf.h"
-
-> int main()
-
-> {
-
->   printf("Hello World from the OpenRISC!\n");
-
->   report(0x8000000d);
-
->   return 0;
-
-> }
-
-
-Now re-run the test with:
-
-> make rtl-test TEST=or1k-simple
-
-And we will see the hello world!
-
-**Note**: The mechanism to get the characters to the console is not a simulated UART in this case, rather a method of signalling the characters to print to the simulator and the testbench code then simply prints the character using the Verilog `$print()` function.
-
-## UART Hello Word
-
-We can now simulate a hello world over the UART. Add the following to `or1k-simple.c`:
-
-* `#include "uart.h"` and `#include "board.h"` before the printf include
-* call `uart_init(0);` as the first thing in `main()`
-
-eg.:
-
-> \#include "cpu-utils.h"
-
-> \#include "board.h"
-
-> \#include "uart.h"
-
-> \#include "printf.h"
-
-> int main()
-
-> {
-
->   uart_init(0);
-
->   printf("Hello World from the OpenRISC via UART!\n");
-
->   report(0x8000000d);
-
->   return 0;
-
-> }
-
-Run the test again:
-
-> make rtl-test TEST=or1k-simple
-
-It will take a lot longer, as it's simulating the UART transmitting at 115200 baud.
-
-Running and generating the VCD:
-
-> make rtl-test TEST=or1k-simple VCD=1
-
-We can then look at the UART lines, and the processor's data accesses to the UART core over the bus. 
-
-**This may take a little while to run on slower PCs**
-
-![GTKWave showing SoC transmitting UART](http://juliusbaxter.net/images/gtkwave-uart1.png)
-
-We can see the UART TX line (`uart0_stx_pad_o`) and the Wishbone interface to the UART peripheral - a lot of accesses are going on as the processor is polling the core to determine when the last byte has been transmitted.
-
-## UART Hello Word with interrupts
-
-We can, instead, run an example of the UART transmitting with interrupts. Run the software which already exists to demonstrate this:
-
-> make rtl-test TEST=uart-txinterrupt VCD=1
-
-The software for this test is in `mor1kx-dev-env/sw/tests/uart/sim/uart-txinterrupt.c`.
-
-Inspecting the VCD we get:
-
-![GTKWave showing SoC transmitting UART using interrupts](http://juliusbaxter.net/images/gtkwave-uart-irq.png)
-
-We can see much less activity on the UART's bus interface (the `ack` signal is no longer thrashing), and the IRQ line is now visible indicating when it finishes each character.
+ >  gtkwave build/mor1kx-generic/sim-icarus/testlog.vcd
 
 
 # Building and running on DE0 Nano
