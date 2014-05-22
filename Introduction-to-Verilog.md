@@ -247,13 +247,11 @@ Other than searching for the error message, http://electronics.stackexchange.com
 
 ## Exercises 
 
-### Fully hand-held examples
-
-#### Example 1 -- hello world!
+### Example 1 -- hello world!
 
 Create a lower frequency clock from the main 50 MHz clock and output a pattern on the LEDs
 
-#### Example 2 -- interactive
+### Example 2 -- interactive
 
 Create a single pulse of a particular clock period from an incoming pushbutton signal
 
@@ -261,11 +259,7 @@ Edge detect circuit:
 
 ![edge detect circuit](https://github.com/embecosm/chiphack/blob/master/media/edge_detect.png?raw=true)
 
-### Semi hand-held example -- logic 
-
-Do one or both of the following
-
-#### Example 3 -- Fibonacci
+### Example 3 -- Fibonacci
 
 Output a [Fibonacci](http://en.wikipedia.org/wiki/Fibonacci_number) number update on the LEDs (in binary) whenever ```KEY1``` is pressed. Reset the pattern when ```KEY0``` is pressed. When the Fibonacci number exceeds what can be displayed on the LEDs, display a unique pattern (such as blinking all LEDs multiple times) on the LEDs, then reset.
 
@@ -273,7 +267,7 @@ Example state diagram (can be done differently and more efficiently):
 
 ![Fibonacci state diagram](https://github.com/embecosm/chiphack/blob/master/media/fibonacci_state_diagram.png?raw=true)
 
-#### Example 4 -- padlock
+### Example 4 -- padlock
 
 Using the switches, LEDs and pushbuttons, implement a 4-bit 4-gidit lock. Each combination digit is entered using the switches and a press of ```KEY1```. A pattern should let the user know whether the combination succeeded or failed. (Watch out for insecure implementations!) Extra credit for locking the interface after three wrong attempts. Super extra credit for allowing the user to re-set the initial combination after a successful entry.
 
