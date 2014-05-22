@@ -43,8 +43,8 @@ Elementary logic unit
 
 ## What if I told you...
 
-![What if I told you... that there is no main()](http://generatormeme.com/media/created/atdmab.jpg)
-<br><sub>[source: http://generatormeme.com/meme/atdmab#.UWHJ1cqbXAU]</sub>
+![What if I told you... that there is no main()](https://i.imgflip.com/90aot.jpg)
+<br><sub>[source: https://i.imgflip.com/90aot.jpg]</sub>
 
 That there is no main()?!
 
