@@ -25,8 +25,16 @@ A laptop computer with a USB port will be required.
 
 ## Software
 
+If you would like to perform the workshop natively on your machine you will want to download and install the tools below.
+
 * Quartus II Web Edition [(Download)](http://dl.altera.com/?edition=web)
 * ModelSim Altera Starter Edition [(Download)](http://dl.altera.com/?product=modelsim_ae#tabs-2)
-* OpenRISC 1000 toolchain [(Instructions here)](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-Practical-Session-Instructions#installing-the-required-components)
+* OpenRISC 1000 toolchain [(Instructions here)](https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install)
 
 **Please note that the software should be installed in advance!**
+
+### Virtual machine
+
+If you are not running a native Linux machine and or would prefer not to install these tools there will be a VM image available on the weekend which will have all of this pre-installed. You will want to have the VM software installed on your machine first, though. 
+
+* [See this page for details on preparing for the VM image] (https://github.com/embecosm/chiphack/wiki/Virtual-machine-set-up)
