@@ -38,7 +38,7 @@ We will need the **extension pack** so that we can pass through the USB to the V
 
 The host user will need to be added to the `vboxusers` group. Do this with
 
- > sudo usermod -a -G vboxusers <your username>
+ > sudo usermod -a -G vboxusers **_your-username_**
 
 **You will have to log out and log back into your machine for this group change to take effect**.
 
