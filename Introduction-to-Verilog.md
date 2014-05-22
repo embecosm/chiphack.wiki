@@ -17,13 +17,17 @@
 
 We use Verilog to _describe_ hardware 
 
-(Other languages exist, like VHDL; no serious designer uses schematic entry)
+(Other languages exist, such as VHDL. CAUTION: arguing about which language is better will result in expulsion from the room for 10 minutes. Schematic entry exists but rarely used by experienced designers.)
 
 ## Building blocks
 
 ### Wires
 
-Wires connect logic elements, have no memory, and their value is determined by what's driving them.
+Wires connect logic elements.
+Wires have no memory.
+Wire 'state' is determined by what 'drives' them.
+In reality, wires will have a state of  ```1``` or ```0```.
+In simulation, wires could have a state of ```X``` (unknown), which often means that the driver of the wire hasn't been initialised.
 
 ### Edge triggered flip-flop / register
 
