@@ -166,7 +166,7 @@ When it's done, use the following to export the Altera tools to your $PATH:
 
 > echo "export PATH=\$PATH:\$ALTERA_PATH/quartus/bin" >> ~/.bashrc
 
-### Icarus Verilog and GTKWave
+## Icarus Verilog and GTKWave
 
 These are both open source projects, and should be installable via any modern Linux distributions package management system. Under Ubuntu it's as easy as
 
@@ -176,7 +176,7 @@ Otherwise see [this guide](http://iverilog.wikia.com/wiki/Installation_Guide) on
 
 Or see [GTKWave's homepage](http://gtkwave.sourceforge.net/) to get source for it.
 
-### OpenOCD
+## OpenOCD
 
 OpenOCD is the debug proxy we'll use to talk to the board over JTAG.
 
@@ -198,7 +198,7 @@ Once that is finished, configure and compile it:
 
 You can run `make install` if you like, too.
 
-### FuseSoC
+## FuseSoC
 
 The SoC development tool is next.
 
@@ -214,7 +214,7 @@ Once cloned go into `fusesoc` and run the following commands
 
  > make install
 
-### orpsoc-cores
+## orpsoc-cores
 
 The OpenRISC set of configurations for FuseSoC to work with needs to be downloaded next.
 
