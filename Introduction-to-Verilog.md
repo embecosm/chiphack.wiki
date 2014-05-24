@@ -371,7 +371,7 @@ Getting UART output back to your PC requires 2 steps:
 * Making the physical connection between the board and the PC
 * Getting the PC software to read the UART input
 
-Attaching the Embecosm UART module to the board is done by attaching it so the `GND` pin is on pin 12 of the JP2 (GPIO-1) header. [See this guide for a pinout diagram](http://semilleroadt.upbbga.edu.co/Archivos_Generales/DE0-Nano%20pinout.pdf)
+Attaching the Embecosm UART module to the board is done by attaching it so the `DTR` pin is on **pin 37** of the JP2 (GPIO-1) header. [See this guide for a pinout diagram](https://sites.google.com/site/fpgaandco/de0-nano-pinout)
 
 ![UART board connection](https://github.com/embecosm/chiphack/blob/master/src/verilog_sessions/uart/de0-nano-embecosm-uart.jpg?raw=true)
 
