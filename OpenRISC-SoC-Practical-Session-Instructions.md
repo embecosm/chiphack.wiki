@@ -279,3 +279,39 @@ Transfer rate: 337 KB/sec, 5868 bytes/write.
 (gdb) c
 Continuing.
 ```
+
+## Boot Linux
+
+Download a precompiled Linux kernel + BusyBox image:
+
+ > wget https://www.dropbox.com/s/bi5vx8kmqnjdldx/vmlinux-de0_nano
+
+Load it in gdb as before, but this time we need to [set the NPC](http://www.embecosm.com/appnotes/ean7/html/ch04s06s01.html) to the reset address before running:
+
+```
+(gdb) file vmlinux-de0_nano 
+Load new symbol table from "vmlinux-de0_nano"? (y or n) y
+Reading symbols from vmlinux-de0_nano...done.
+(gdb) load
+Loading section .text, size 0x1a3468 lma 0x0
+Loading section .rodata, size 0x25090 lma 0x1a4000
+Loading section .eh_frame, size 0x3473c lma 0x1c9090
+Loading section __param, size 0x220 lma 0x1fd7cc
+Loading section .data, size 0x1a9e0 lma 0x1fe000
+Loading section __ex_table, size 0x9a8 lma 0x2189e0
+Loading section .notes, size 0x24 lma 0x219388
+Loading section .head.text, size 0x4000 lma 0x21a000
+Loading section .init.text, size 0x11158 lma 0x21e000
+Loading section .init.data, size 0x218dac lma 0x22f160
+Start address 0xc0000000, load size 4481284
+Transfer rate: 359 KB/sec, 15834 bytes/write.
+(gdb) spr npc 0x100
+SYS.NPC (SPR0_16) set to 256 (0x100), was: 3221225472 (0xc0000000)
+(gdb) c
+Continuing.
+```
+You should then see the console present you with a Linux console prompt.
+
+## Get involved with OpenRISC hacking
+
+You can get in touch with the OpenRISC developers and find out more about how this works, or just tell them you think this stuff is plain cool by [getting on the #openrisc IRC room on irc.freenode.net or posting to the mailing lists](http://opencores.org/or1k/OR1K:Community_Portal#IRC).
