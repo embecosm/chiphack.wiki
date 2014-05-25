@@ -219,11 +219,27 @@ Once the proxy is connected we can then connect to it with GDB.
 
 Note that when the proxy connects it will stall the processor.
 
+## Prepare some software to download
+
+We will write a hello world to run which will talk to our terminal console over the UART.
+
+**Note:** This example uses a [Embecosm USB to UART adapter board](http://www.embecosm.com/resources/hardware/#), as per [the instructions in the introduction to Verilog section] (https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog#attaching-uart-to-the-pc). You must have also [applied the patch which adds support for this UART on the DE0 Nano build in orpsoc-cores](https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-Practical-Session-Instructions#source-preparation) before building.
+
+Take [the C code we used earlier] (https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-Practical-Session-Instructions#compile-an-openrisc-helloworld) and now recompile it to run on the DE0 Nano by passing a flag to identify the board it should run on:
+
+> or1k-elf-gcc hello.c -o hello_de0_nano.elf -mboard=de0_nano
+
+## Open a terminal
+
+We will need to open a terminal to see the output from the board. 
+
+[Do so the same way we did during the UART exercise](https://github.com/embecosm/chiphack/wiki/Introduction-to-Verilog#running-uart-terminal-software)
+
 ## Connecting the debugger
 
-In a new terminal run the OR1K port of the GNU debugger (GDB).
+In a new terminal run the OR1K port of the GNU debugger (GDB) and specify the ELF executable we want to run:
 
-> or1k-elf-gdb
+> or1k-elf-gdb hello_de0_nano.elf
 
 Now connect to the port the proxy is running on:
 
@@ -244,3 +260,22 @@ Read memory with `x <addr>` eg:
 > 0x0:	0x00000000
 
 See [this table of GDB commands](http://opencores.org/or1k/ORPSoC_Board_Software_Debugging#GDB_commands_table) for further information.
+
+Run the program by first downloading it and launching the processor:
+```
+(gdb) load
+Loading section .vectors, size 0x2000 lma 0x0
+Loading section .init, size 0x28 lma 0x2000
+Loading section .text, size 0xf8f0 lma 0x2028
+Loading section .fini, size 0x1c lma 0x11918
+Loading section .rodata, size 0x680 lma 0x11934
+Loading section .eh_frame, size 0x4 lma 0x12000
+Loading section .ctors, size 0x8 lma 0x12004
+Loading section .dtors, size 0x8 lma 0x1200c
+Loading section .jcr, size 0x4 lma 0x12014
+Loading section .data, size 0xa38 lma 0x12018
+Start address 0x100, load size 76292
+Transfer rate: 337 KB/sec, 5868 bytes/write.
+(gdb) c
+Continuing.
+```
