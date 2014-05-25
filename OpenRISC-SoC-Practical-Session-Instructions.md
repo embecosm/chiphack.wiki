@@ -157,6 +157,22 @@ The following shows the processor's [arithmetic logic unit (ALU)](http://en.wiki
 
 The next section will focus on building and running the system on the DE0 Nano.
 
+## Source preparation
+
+We will modify the source for the `de0_nano` system in `orpsoc-cores` to support the use of the [Embecosm USB to UART adapter board](http://www.embecosm.com/resources/hardware/#).
+
+From within the `orpsoc-cores` directory we [downloaded during the set up process](https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#orpsoc-cores) we will download a patch with the following command:
+
+ >  wget https://googledrive.com/host/0B8QBx9Nr1WjyeVlGNUlHT0tyTzQ/0001-de0_nano-Put-UART-in-place-suitable-for-Embecosm-UAR.patch
+
+(or `wget http://goo.gl/xw74Aa` - note the patch you download will then be named `xw74Aa`)
+
+We will now apply the patch with:
+
+ >  git am 0001-de0_nano-Put-UART-in-place-suitable-for-Embecosm-UAR.patch
+
+The system's source will then be suitably configured to use the [Embecosm USB to UART adapter board](http://www.embecosm.com/resources/hardware/#).
+
 ## Synthesis
 
 Here we will build the `de0_nano` system with the following command
@@ -228,4 +244,3 @@ Read memory with `x <addr>` eg:
 > 0x0:	0x00000000
 
 See [this table of GDB commands](http://opencores.org/or1k/ORPSoC_Board_Software_Debugging#GDB_commands_table) for further information.
-
