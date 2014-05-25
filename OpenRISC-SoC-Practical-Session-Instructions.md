@@ -70,6 +70,7 @@ The default setup is to have the `fusesoc` and `orpsoc-cores` directories next t
 
 You should be able to run the following command see it print out a list of IP cores it knows about thanks to the configuration files in `orpsoc-cores`:
 
+ > cd ~/git/fusesoc
  > fusesoc list-cores
 
 # Simulating a generic OpenRISC system
@@ -201,9 +202,9 @@ One of several things could go wrong here.
 
 ## Connecting the debug proxy
 
-From within the OpenOCD directory (presumably `$HOME/or1k/openOCD`) run:
+From within the OpenOCD directory (presumably `$HOME/openrisc/git/openOCD`) run:
 
-> sudo ./src/openocd -f ./tcl/interface/altera-usb-blaster.cfg -f altera-dev.tcl
+> sudo ./build/src/openocd -f ./tcl/interface/altera-usb-blaster.cfg -f altera-dev.tcl
 
 You should then see something like:
 
