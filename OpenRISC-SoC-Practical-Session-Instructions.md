@@ -71,6 +71,7 @@ The default setup is to have the `fusesoc` and `orpsoc-cores` directories next t
 You should be able to run the following command see it print out a list of IP cores it knows about thanks to the configuration files in `orpsoc-cores`:
 
  > cd ~/git/fusesoc
+
  > fusesoc list-cores
 
 # Simulating a generic OpenRISC system
