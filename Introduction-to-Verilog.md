@@ -346,6 +346,10 @@ To run the testbench, simply type:
 
 If successful you will see the decoded UART transmit for each character stream out.
 
+View the output with [GTKWave](https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#icarus-verilog-and-gtkwave) with
+
+ >  gtkwave waves.vcd
+
 For **Windows**:
 
 Please load the uart.v and uart_tb.v into  a Quartus project and simulate using the usual methods.
