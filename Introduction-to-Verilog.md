@@ -147,7 +147,7 @@ Values can be expressed in several ways:
 ```
 a <= 10; // decimal
 b <= 4'b1010; // binary
-c <= 4'd10; // binary
+c <= 4'd10; // decimal
 d <= 4'hA; // hex
 e <= {2'b10, 2'b10};
 f <= {1'b1, 1'b0, 1'b1, 1'b0};
