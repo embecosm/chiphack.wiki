@@ -115,18 +115,8 @@ Clone this from the github repository into $HOME/or1k
 
 Once cloned go into `fusesoc` and run the following commands
 
- > autoreconf -i
+ > sudo pip install -e .
 
- > ./configure && make
-
- > make install
-
-## orpsoc-cores
-
-The OpenRISC set of configurations for FuseSoC to work with needs to be downloaded next.
-
-Clone this from the github repository into $HOME/or1k
-
-> git clone https://github.com/openrisc/orpsoc-cores.git
+> fusesoc init
 
 and that's it!
