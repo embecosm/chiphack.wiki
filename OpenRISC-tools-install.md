@@ -40,106 +40,13 @@ Then run the following to add the executables to your $PATH:
 
 ## OpenRISC GNU tool chain from  source
 
-These instructions are as per the [project's GNU tool chain page ](http://opencores.org/or1k/OpenRISC_GNU_tool_chain#Newlib_toolchain_.28or1k-elf.29) on [OpenCores] (http://opencores.org/or1k).
-
-What is required first is a copy of the tool chain source. There are two repositories - one for GCC (called `or1k-gcc`) and one for the rest of the GNU tools and libraries (binutils, GDB, newlib, called `or1k-src`). We must get the entirety of both.
-
-You will need to download the repositories as a zip file OR use git.
-
-Download zip files (save into `$HOME/or1k`):
-
-[or1k-src](https://github.com/openrisc/or1k-src/archive/or1k.zip)
-
-[or1k-gcc](https://github.com/openrisc/or1k-gcc/archive/or1k.zip)
-
-... and unzip into the `$HOME/or1k` directory, making 2 directories `or1k-src-or1k/` and `or1k-gcc-or1k/`
-
-Rename those directories to be without the trailing `-or1k` so
-
-> mv or1k-src-or1k or1k-src
-
-> mv or1k-gcc-or1k or1k-gcc
-
-**_or_**
-
-git clone:
-
-> mkdir $HOME/or1k && cd $HOME/or1k
-
-> git clone git://github.com/openrisc/or1k-src.git
-
-> git clone git://github.com/openrisc/or1k-gcc.git
-
-
-Once the source trees are in place, we will build.
-
-We will install the tool chain into `/opt/or1k-toolchain`. Make sure that directory is writeable eg.:
-
-> sudo mkdir /opt/or1k-toolchain
-
-> sudo chown $USER /opt/or1k-toolchain
-
-The following commands will build the tool chain (starting in the `$HOME/or1k` directory):
-
-> \# First add the tool chain path to the shell's PATH variable (it's likely this directory won't exist yet but it will be created during the course of the install process)
-
-> export PATH=$PATH:/opt/or1k-toolchain/bin
-
-> \# Build the first set of tools, binutils etc.
-
-> \# NOTE: on 32-bit machines --disable-werror is needed due to an enum acting as bit mask is considered signed
-
-> mkdir bld-or1k-src bld-or1k-gcc
-
-> cd bld-or1k-src
-
-> ../or1k-src/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-shared 
-> --disable-itcl --disable-tk --disable-tcl --disable-winsup --disable-libgui --disable-rda 
-> --disable-sid --disable-sim --disable-gdb --with-sysroot --disable-newlib --disable-libgloss --disable-werror
-
-> make
-
-> make install
-
-> \# Build gcc
-
-> cd ../bld-or1k-gcc
-
-> ../or1k-gcc/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-languages=c 
-> --disable-shared --disable-libssp
-
-> make
-
-> make install
-
-> \# build newlib and gdb (without or1ksim in this case)
-
-> cd ../bld-or1k-src
-
-> ../or1k-src/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-shared --disable-itcl 
-> --disable-tk --disable-tcl --disable-winsup --disable-libgui --disable-rda --disable-sid 
-> --enable-sim --disable-or1ksim 
-> --enable-gdb  --with-sysroot --enable-newlib --enable-libgloss --disable-werror
-
-> make
-
-> make install
-
-> \# build gcc again, this time with newlib
-
-> cd ../bld-or1k-gcc
-
-> ../or1k-gcc/configure --target=or1k-elf --prefix=/opt/or1k-toolchain --enable-languages=c,c++ --disable-shared --disable-libssp --with-newlib
-
-> make
-
-> make install
+Up-to-date instructions for building the OpenRISC newlib toolchain are available on the [or1k-elf toolchain page](http://openrisc.io/newlib/building.html)
 
 Finally, we will want to run the following to put this path in our `.bashrc` file:
 
 > echo "\# OpenRISC tool chain path" >> ~/.bashrc
 
-> echo "export PATH=\$PATH:/opt/or1k-toolchain/bin" >> ~/.bashrc
+> echo "export PATH=\$PATH:/opt/toolchains/or1k-elf/bin" >> ~/.bashrc
 
 
 ## Altera Quartus tools
