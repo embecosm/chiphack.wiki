@@ -113,10 +113,12 @@ Clone this from the github repository into $HOME/or1k
 
 > git clone https://github.com/olofk/fusesoc.git
 
-Once cloned go into `fusesoc` and run the following commands
+Once cloned go into `fusesoc` and run the following command to install fusesoc:
 
- > sudo pip install -e .
+> sudo pip install -e .
+
+Finally, initialize fusesoc which will download and install orpsoc-cores and fusesoc-cores to the default location of `$HOME/.local/share/fusesoc`
 
 > fusesoc init
 
-and that's it!
+... and you're done!
