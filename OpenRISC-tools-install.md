@@ -48,6 +48,10 @@ Finally, we will want to run the following to put this path in our `.bashrc` fil
 
 > echo "export PATH=\$PATH:/opt/toolchains/or1k-elf/bin" >> ~/.bashrc
 
+### Mac OS X instructions
+The above newlib build instructions worked on 10.14 (Mojave) but you must:
+1.  install the system headers as per [the instructions on this page](https://solarianprogrammer.com/2017/05/21/compiling-gcc-macos/) (xcode-select --install, run package)
+2.  swap mpfr-3.1.6.tar.bz2 for mpfr-3.1.4.tar.bz2 in the above newlib build instructions
 
 ## Altera Quartus tools
 
